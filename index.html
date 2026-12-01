@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phạm Ngọc Nhân — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@800;900&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,700;0,800;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Hiệu ứng nền động: bầu trời sao & mưa sao băng ánh neon -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="bg-grid-overlay" aria-hidden="true"></div>
+
+    <!-- ================= KHU VỰC TRANG CHỦ (HERO) ================= -->
+    <div class="hero-wrapper" id="top">
+        <header>
+            <ul class="nav-left">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#blog">Blog</a></li>
+                <li><a href="cv.html" class="nav-cv-link">CV</a></li>
+            </ul>
+
+            <a href="#top" class="brand-center">
+                NGỌC<br>NHÂN
+            </a>
+
+            <div class="nav-right">
+                <div class="social-top">
+                    <a href="https://github.com/newbieincodde" target="_blank" rel="noopener noreferrer" title="GitHub"><i class="fab fa-github"></i></a>
+                    <a href="#contact" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#contact" title="Email"><i class="fas fa-envelope"></i></a>
+                </div>
+                <a href="#contact" class="btn-contact-top">CONTACT</a>
+            </div>
+        </header>
+
+        <section class="hero-main" id="home">
+            <div class="hero-text-col">
+                <div class="hero-kicker">
+                    <span class="kicker-dot"></span>
+                    <span id="typing-role">Software Engineering Student @ LHU</span><span class="typing-cursor">|</span>
+                </div>
+                <h1 class="hero-headline">
+                    <span class="headline-accent">Bring your</span> <span class="brush-green">CODE</span><br>
+                    <span class="headline-accent">back to life</span>
+                </h1>
+                <p class="hero-subtext">
+                    Ứng dụng web hiện đại, đồ họa 3D tương tác &amp; giải pháp phần mềm tối ưu được xây dựng bởi <strong>Phạm Ngọc Nhân</strong> — khơi nguồn sáng tạo, tối ưu thuật toán và bứt phá hiệu năng.
+                </p>
+                <div class="hero-cta-group">
+                    <a href="#portfolio" class="btn-yellow-main">XEM DỰ ÁN (VIEW WORK)</a>
+                    <a href="#about" class="btn-outline-dark">CÂU CHUYỆN CỦA TÔI</a>
+                </div>
+            </div>
+
+            <div class="hero-image-col">
+                <div class="studio-photo-box">
+                    <img src="assets/avatar.jpg" alt="Phạm Ngọc Nhân Studio Portrait">
+                    <div class="hero-caption-Corner">
+                        <strong>Phạm Ngọc Nhân</strong>
+                        <span>Software Engineering @ LHU • CSE @ VGU</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ================= DẢI BANNER TRẮNG TECH STACK ================= -->
+    <div class="trusted-strip">
+        <div class="trusted-title">POWERED BY TECH STACK</div>
+        <div class="tech-logos">
+            <div class="tech-logo-item"><i class="fab fa-js"></i> JavaScript ES6</div>
+            <div class="tech-logo-item"><i class="fab fa-python"></i> Python</div>
+            <div class="tech-logo-item"><i class="fab fa-html5"></i> HTML5 &amp; CSS3</div>
+            <div class="tech-logo-item"><i class="fas fa-cubes"></i> Three.js / WebGL</div>
+            <div class="tech-logo-item"><i class="fas fa-database"></i> SQL Server</div>
+            <div class="tech-logo-item"><i class="fab fa-github"></i> GitHub</div>
+        </div>
+    </div>
+
+    <!-- ================= MỤC 1: PORTFOLIO / PROJECTS (4 DỰ ÁN TIÊU BIỂU CÓ ẢNH) ================= -->
+    <section class="section-dark" id="portfolio">
+        <div class="sec-header">
+            <span class="sec-tag">01 / Selected Works</span>
+            <h2 class="sec-title">Dự án tiêu biểu (Portfolio Case Studies)</h2>
+        </div>
+
+        <div class="projects-grid">
+            <!-- Dự án nổi bật: ÉTHÉRÉ Atelier 3D Museum -->
+            <div class="project-card">
+                <div class="project-media">
+                    <img src="assets/project-museum.png" alt="ÉTHÉRÉ Atelier — Bảo tàng Nghệ thuật Số 3D">
+                    <div class="project-overlay-content">
+                        <span class="project-badge">Three.js • WebGL / GSAP 3D</span>
+                        <h3>ÉTHÉRÉ Atelier — 3D Digital Museum</h3>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="case-item"><strong>• Vấn đề:</strong> Tái hiện trải nghiệm tham quan bảo tàng nghệ thuật xúc giác (từ phù điêu đá Assyria, sơn dầu Van Gogh đến thảm dệt) trực tiếp trên trình duyệt với ánh sáng chân thực.</div>
+                    <div class="case-item"><strong>• Quy trình &amp; Giải pháp:</strong> Xây dựng engine triển lãm 3D bằng <strong>Three.js (26-Ribbon Unwoven Loom)</strong>, hiệu ứng chiếu sáng xiên <strong>3D Raking Light</strong>, kết hợp GSAP ScrollTrigger/Flip &amp; Lenis.</div>
+                    <div class="case-item"><strong>• Kết quả:</strong> 4 không gian triển lãm gồm 50 kiệt tác, hỗ trợ chuyển đổi Sáng/Tối, đa ngôn ngữ (VI/FR/EN) và chạy mượt bằng Native ES Modules.</div>
+                </div>
+                <div class="project-footer">
+                    <a href="https://newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E/" target="_blank" rel="noopener noreferrer" class="project-link live">
+                        Trải nghiệm Live Demo <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <a href="https://github.com/newbieincodde/LA-PROGRAMMATION-DU-MUS-E" target="_blank" rel="noopener noreferrer" class="project-link">
+                        Xem trên GitHub <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dự án 2: Aetheria AI | Tech Launchpad -->
+            <div class="project-card">
+                <div class="project-media">
+                    <img src="assets/project-tech-launchpad.png" alt="Aetheria AI — Tech Launchpad Landing Page">
+                    <div class="project-overlay-content">
+                        <span class="project-badge">HTML5 / CSS Grid • Neon AI UI</span>
+                        <h3>Aetheria AI | Tech Launchpad</h3>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="case-item"><strong>• Vấn đề:</strong> Xây dựng landing page giới thiệu nền tảng AI tác tử tự hành với trải nghiệm tương tác trực quan, tốc độ cao và chuẩn nhận diện công nghệ hiện đại.</div>
+                    <div class="case-item"><strong>• Quy trình &amp; Giải pháp:</strong> Thiết kế bố cục bằng CSS Grid &amp; Flexbox, Dark Mode hiệu ứng Neon đổi màu liên tục, tính năng kéo thả lắp ráp stack AI và hiệu ứng cuộn AOS.</div>
+                    <div class="case-item"><strong>• Kết quả:</strong> Giao diện tương thích đa thiết bị với bảng so sánh 3 gói dịch vụ, biểu tượng SVG đồng nhất và hiệu năng mượt mà.</div>
+                </div>
+                <div class="project-footer">
+                    <a href="https://newbieincodde.github.io/Tech-Launchpad/" target="_blank" rel="noopener noreferrer" class="project-link live">
+                        Trải nghiệm Live Demo <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <a href="https://github.com/newbieincodde/Tech-Launchpad" target="_blank" rel="noopener noreferrer" class="project-link">
+                        Xem trên GitHub <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Dự án 3: MedCare CRM -->
+            <div class="project-card">
+                <div class="project-media">
+                    <img src="assets/project-medcare.png" alt="MedCare CRM — Healthcare CRM SaaS">
+                    <div class="project-overlay-content">
+                        <span class="project-badge">HTML5 / CSS3 • JS ES6+ • Chart.js</span>
+                        <h3>MedCare CRM — Healthcare SaaS</h3>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <div class="case-item"><strong>• Vấn đề:</strong> Quản lý hồ sơ bệnh nhân, lịch tái khám, kho dược và hóa đơn tại phòng khám đa chuyên khoa thường rời rạc trên giấy tờ hoặc bảng tính.</div>
+                    <div class="case-item"><strong>• Quy trình &amp; Giải pháp:</strong> Xây dựng ứng dụng CRM 3 phân vùng (Landing Page, Auth 3 vai trò, Dashboard 8 phân hệ) bằng HTML5 Validation, CSS3 Transition thuần, LocalStorage và thuật toán phân hạng Đồng – Bạc – Vàng.</div>
+                    <div class="case-item"><strong>• Kết quả:</strong> Chạy trực tiếp trên trình duyệt với 50 hồ sơ bệnh nhân mẫu, biểu đồ Chart.js doanh thu/CLV, xuất CSV và in phiếu thu.</div>
+                </div>
+                <div class="project-footer">
+                    <a href="https://newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-/" target="_blank" rel="noopener noreferrer" class="project-link live">
+                        Trải nghiệm Live Demo <i class="fas fa-external-link-alt"></i>
+                    </a>
+                    <a href="https://github.com/newbieincodde/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-" target="_blank" rel="noopener noreferrer" class="project-link">
+                        Xem trên GitHub <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MỤC 2: ABOUT, EDUCATION (VGU CSE + LHU) & EXPERIENCE (PRESTO) ================= -->
+    <section class="section-alt" id="about">
+        <div class="sec-header">
+            <span class="sec-tag">02 / My Story &amp; Background</span>
+            <h2 class="sec-title">Giới thiệu, Học vấn &amp; Kinh nghiệm</h2>
+        </div>
+
+        <div class="about-grid">
+            <div class="dark-card">
+                <div class="card-icon"><i class="fas fa-user-astronaut"></i></div>
+                <h3>About Me (Câu chuyện cá nhân)</h3>
+                <p>
+                    Xin chào! Mình là <strong>Phạm Ngọc Nhân</strong>. Mình theo đuổi con đường Kỹ thuật Phần mềm với quan niệm: mỗi dòng code không chỉ để máy tính chạy được, mà còn phải giải quyết trọn vẹn bài toán thực tế của người dùng với giao diện trực quan, mượt mà và giàu cảm xúc nhất.
+                </p>
+            </div>
+
+            <div class="dark-card">
+                <div class="card-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>Education (Học vấn)</h3>
+                <ul>
+                    <li><strong>Đại học Lạc Hồng (LHU):</strong> Sinh viên ngành Công nghệ Thông tin / Kỹ thuật Phần mềm.</li>
+                    <li><strong>Đại học Việt Đức (VGU):</strong> Từng theo học ngành <strong>CSE</strong> (Khoa học máy tính).</li>
+                    <li><strong>Chứng chỉ &amp; Đào tạo:</strong> Chứng chỉ <strong>IELTS Academic 5.5 (CEFR B2)</strong>, Mạng máy tính Cisco Networking Academy, Cấu trúc dữ liệu &amp; Giải thuật, Lập trình CSDL SQL Server.</li>
+                </ul>
+                <div class="card-action-bottom">
+                    <button type="button" class="btn-cert-preview" data-modal-img="assets/ielts-certificate.png" data-modal-title="Chứng chỉ IELTS Academic — Phạm Ngọc Nhân (Đã ẩn thông tin bảo mật)">
+                        <i class="fas fa-certificate"></i> Xem chứng chỉ IELTS (B2)
+                    </button>
+                </div>
+            </div>
+
+            <div class="dark-card">
+                <div class="card-icon"><i class="fas fa-briefcase"></i></div>
+                <h3>Experience (Kinh nghiệm thực tế)</h3>
+                <ul>
+                    <li><strong>Quản lý Dự án Nhóm Web Design:</strong> Thiết lập quy trình làm việc nhóm trên GitHub, phân nhánh (branch), duyệt Pull Request và hợp nhất code.</li>
+                    <li><strong>PRESTO — VGU PR &amp; Event Team:</strong> Trực tiếp tham gia lên ý tưởng sự kiện, tìm nguồn vật tư hậu cần, kết nối nhà tài trợ/đầu tư và thuê MC cho các chương trình lớn tại VGU.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- SPOTLIGHT CÂU LẠC BỘ PRESTO -->
+        <div class="presto-spotlight">
+            <div class="presto-header">
+                <div>
+                    <span class="presto-pill">Campus Club • VGU PR &amp; Event Team</span>
+                    <h3>PRESTO — Nơi biến ý tưởng sự kiện thành hiện thực</h3>
+                </div>
+                <span style="color:var(--text-muted); font-size:13.5px; max-width:440px;">
+                    Môi trường năng động tại Đại học Việt Đức (VGU), nơi mọi thành viên cùng nhau brainstorm, tự tay chuẩn bị từng khâu hậu cần và vận hành những sự kiện hàng trăm người tham gia.
+                </span>
+            </div>
+
+            <div class="presto-pillars">
+                <div class="presto-pillar">
+                    <strong><i class="fas fa-lightbulb"></i> Lên ý tưởng &amp; Kịch bản (Ideation &amp; Program)</strong>
+                    <p>Cùng team lên concept chủ đề, xây dựng timeline chi tiết và điều phối nội dung cho các sự kiện quy mô lớn như <em>VGU Running Day 2024</em> và đêm gala <em>ÉCLAT</em>.</p>
+                </div>
+                <div class="presto-pillar">
+                    <strong><i class="fas fa-boxes-stacked"></i> Tìm vật tư &amp; Hậu cần (Logistics)</strong>
+                    <p>Trực tiếp bắt tay khảo sát, tìm kiếm và chuẩn bị vật tư, thiết bị sân khấu, backdrop và đảm bảo vận hành trơn tru tại hiện trường.</p>
+                </div>
+                <div class="presto-pillar">
+                    <strong><i class="fas fa-handshake"></i> Kêu gọi đầu tư &amp; Booking MC (External)</strong>
+                    <p>Tham gia kết nối các nhà tài trợ/đối tác đầu tư (Kim Cương, Bạch Kim, Vàng...) đồng thời tìm kiếm, làm việc và thuê MC dẫn dắt chuyên nghiệp cho sự kiện.</p>
+                </div>
+            </div>
+
+            <div class="presto-gallery">
+                <div class="presto-photo-card">
+                    <img src="assets/presto-running-day.jpg" alt="PRESTO x VGU Running Day 2024">
+                    <div class="presto-photo-caption">
+                        <span>VGU Running Day 2024</span>
+</div>
+                </div>
+                <div class="presto-photo-card">
+                    <img src="assets/presto-eclat.jpg" alt="PRESTO ÉCLAT Event &amp; Sponsors">
+                    <div class="presto-photo-caption">
+                        <span>ÉCLAT Gala &amp; Sponsors</span>
+</div>
+                </div>
+                <div class="presto-photo-card">
+                    <img src="assets/presto-event-hall.jpg" alt="PRESTO VGU Sports Hall Event">
+                    <div class="presto-photo-caption">
+                        <span>VGU Event Hall</span>
+</div>
+                </div>
+                <div class="presto-photo-card">
+                    <img src="assets/presto-teams.jpg" alt="PRESTO 4 Ban Chuyên Môn">
+                    <div class="presto-photo-caption">
+                        <span>4 Ban chuyên môn PRESTO</span>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MỤC 3: LIFE BEYOND CODE (NHỮNG CHUYẾN ĐI & PHIÊU LƯU) ================= -->
+    <section class="section-dark" id="adventures">
+        <div class="sec-header">
+            <span class="sec-tag">03 / Life Beyond Code</span>
+            <h2 class="sec-title">Ngoài lề giảng đường — Những chuyến đi &amp; Phiêu lưu</h2>
+        </div>
+
+        <div class="adventure-showcase">
+            <div class="adventure-intro">
+                <div class="adventure-intro-text">
+                    <span class="presto-pill" style="background:var(--bright-yellow);">Mountains • Sea • Forest • Caves</span>
+                    <h3>Lên núi, xuống biển, xuyên rừng hay vào hang động — Ở đâu cũng là trải nghiệm</h3>
+                    <p>
+                        Bên cạnh những giờ làm việc với bàn phím và dòng code, mình luôn sẵn sàng xách ba lô khám phá thiên nhiên qua cả bốn địa hình: từ <strong>lên núi</strong> đón gió đại ngàn, <strong>xuyên rừng</strong> qua những tán cây hoang sơ, <strong>xuống biển</strong> lặn ngắm san hô và sao biển, cho đến <strong>thám hiểm hang động</strong> kỳ vĩ cùng trang bị bảo hộ và đồng đội. Mỗi hành trình đều rèn cho mình sự bền bỉ, tinh thần thích nghi và nguồn cảm hứng mới mẻ khi quay lại phát triển sản phẩm.
+                    </p>
+                </div>
+                <div class="adventure-tags">
+                    <span class="skill-chip"><i class="fas fa-mountain" style="color:var(--neon-green);"></i> Lên núi &amp; Xuyên rừng</span>
+                    <span class="skill-chip"><i class="fas fa-water" style="color:var(--bright-yellow);"></i> Lặn biển</span>
+                    <span class="skill-chip"><i class="fas fa-compass" style="color:var(--neon-green);"></i> Thám hiểm Hang động</span>
+                    <span class="skill-chip"><i class="fas fa-suitcase-rolling" style="color:var(--bright-yellow);"></i> Xách ba lô &amp; Khám phá</span>
+                </div>
+            </div>
+
+            <div class="adventure-gallery">
+                <div class="adventure-photo-card">
+                    <img src="assets/adventure-cave-solo.jpg" alt="Thám hiểm hang động">
+                    <div class="presto-photo-caption">
+                        <span>Thám hiểm hang động</span>
+</div>
+                </div>
+                <div class="adventure-photo-card">
+                    <img src="assets/adventure-sea.jpg" alt="Lặn biển cùng sao biển">
+                    <div class="presto-photo-caption">
+                        <span>Xuống biển lặn ngắm</span>
+</div>
+                </div>
+                <div class="adventure-photo-card">
+                    <img src="assets/adventure-forest.jpg" alt="Xuyên rừng và vách núi">
+                    <div class="presto-photo-caption">
+                        <span>Xuyên rừng &amp; Vách núi</span>
+</div>
+                </div>
+                <div class="adventure-photo-card">
+                    <img src="assets/adventure-cave-group.jpg" alt="Khám phá hang động thạch nhũ cùng bạn bè">
+                    <div class="presto-photo-caption">
+                        <span>Hang động cùng đồng đội</span>
+</div>
+                </div>
+                <div class="adventure-photo-card">
+                    <img src="assets/adventure-suitcase.jpg" alt="Phạm Ngọc Nhân lên đường du lịch cùng vali">
+                    <div class="presto-photo-caption">
+                        <span>Lên đường khám phá</span>
+</div>
+                </div>
+                <div class="adventure-photo-card">
+                    <img src="assets/adventure-mountain.jpg" alt="Phạm Ngọc Nhân dã ngoại vùng núi">
+                    <div class="presto-photo-caption">
+                        <span>Lên núi đón nắng</span>
+</div>
+                </div>
+                <div class="adventure-photo-card">
+                    <img src="assets/adventure-sunset.jpg" alt="Phạm Ngọc Nhân ngắm hoàng hôn bên hồ">
+                    <div class="presto-photo-caption">
+                        <span>Hoàng hôn bên hồ</span>
+</div>
+                </div>
+                <div class="adventure-photo-card">
+                    <img src="assets/adventure-park.jpg" alt="Phạm Ngọc Nhân đi chơi cuối tuần">
+                    <div class="presto-photo-caption">
+                        <span>Cuối tuần thư giãn</span>
+</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THỂ THAO, ESPORTS & GIẢI TRÍ -->
+        <div class="hobbies-showcase">
+            <div class="adventure-intro">
+                <div class="adventure-intro-text">
+                    <span class="presto-pill">Sports • Esports • Good Vibes</span>
+                    <h3>Thể thao, Esports &amp; Những cuộc vui cùng hội bạn</h3>
+                    <p>
+                        Ngoài giờ học, mình cân bằng cuộc sống bằng những bộ môn rèn luyện phản xạ, tư duy chiến thuật và tinh thần đồng đội: chơi <strong>Liên Minh Huyền Thoại</strong>, <strong>Valorant</strong>, ra sân đá <strong>Futsal VGU</strong> &amp; <strong>LHP League</strong>, chơi <strong>Bida</strong>, nền tảng tập luyện <strong>Taekwondo</strong> từ nhỏ cho đến những kèo <strong>đánh bài giải trí</strong> vui vẻ cùng bạn bè dịp lễ Tết.
+                    </p>
+                </div>
+                <div class="adventure-tags">
+                    <span class="skill-chip"><i class="fas fa-gamepad" style="color:var(--bright-yellow);"></i> Liên Minh Huyền Thoại</span>
+                    <span class="skill-chip"><i class="fas fa-crosshairs" style="color:var(--neon-green);"></i> Valorant</span>
+                    <span class="skill-chip"><i class="fas fa-futbol" style="color:var(--bright-yellow);"></i> Futsal VGU &amp; LHP League</span>
+                    <span class="skill-chip"><i class="fas fa-circle-dot" style="color:var(--neon-green);"></i> Bida &amp; Taekwondo</span>
+                </div>
+            </div>
+
+            <div class="hobbies-gallery-landscape">
+                <div class="hobby-photo-card landscape">
+                    <img src="assets/hobby-lol.jpg" alt="Liên Minh Huyền Thoại">
+                    <div class="presto-photo-caption">
+                        <span>Liên Minh Huyền Thoại</span>
+</div>
+                </div>
+                <div class="hobby-photo-card landscape">
+                    <img src="assets/hobby-futsal.jpg" alt="Futsal VGU">
+                    <div class="presto-photo-caption">
+                        <span>Futsal VGU</span>
+</div>
+                </div>
+                <div class="hobby-photo-card landscape">
+                    <img src="assets/hobby-lhp-football.jpg" alt="LHP League">
+                    <div class="presto-photo-caption">
+                        <span>LHP League</span>
+</div>
+                </div>
+                <div class="hobby-photo-card landscape">
+                    <img src="assets/hobby-taekwondo.jpg" alt="Taekwondo" style="object-position: center 15%;">
+                    <div class="presto-photo-caption">
+                        <span>Taekwondo</span>
+</div>
+                </div>
+            </div>
+
+            <div class="hobbies-gallery-portrait">
+                <div class="hobby-photo-card portrait">
+                    <img src="assets/hobby-valorant.jpg" alt="Valorant" style="object-position: center 42%;">
+                    <div class="presto-photo-caption">
+                        <span>Valorant</span>
+</div>
+                </div>
+                <div class="hobby-photo-card portrait">
+                    <img src="assets/hobby-bida-1.jpg" alt="Bida">
+                    <div class="presto-photo-caption">
+                        <span>Bida</span>
+</div>
+                </div>
+                <div class="hobby-photo-card portrait">
+                    <img src="assets/hobby-bida-2.jpg" alt="Bida">
+                    <div class="presto-photo-caption">
+                        <span>Bida</span>
+</div>
+                </div>
+                <div class="hobby-photo-card portrait">
+                    <img src="assets/hobby-cards.jpg" alt="Đánh bài giải trí">
+                    <div class="presto-photo-caption">
+                        <span>Đánh bài giải trí</span>
+</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MỤC 4: SKILLS ================= -->
+    <section class="section-alt" id="skills">
+        <div class="sec-header">
+            <span class="sec-tag">04 / Capabilities</span>
+            <h2 class="sec-title">Kỹ năng &amp; Công cụ (Skills)</h2>
+        </div>
+
+        <div class="skills-columns">
+            <div class="dark-card">
+                <h3><i class="fas fa-code" style="color:var(--neon-green);"></i> Hard Skills (Chuyên môn)</h3>
+                <div class="skill-chip-list">
+                    <span class="skill-chip">HTML5 / Semantic Web</span>
+                    <span class="skill-chip">CSS3 / CSS Grid / Flexbox</span>
+                    <span class="skill-chip">JavaScript (ES6+)</span>
+                    <span class="skill-chip">Three.js / WebGL &amp; GSAP</span>
+                    <span class="skill-chip">Python 3</span>
+                    <span class="skill-chip">Data Structures &amp; Algorithms</span>
+                    <span class="skill-chip">SQL Server (T-SQL, Views, Triggers)</span>
+                    <span class="skill-chip">VLAN &amp; Routing</span>
+                </div>
+            </div>
+
+            <div class="dark-card">
+                <h3><i class="fas fa-wrench" style="color:var(--bright-yellow);"></i> Công cụ sử dụng (Tools)</h3>
+                <div class="skill-chip-list">
+                    <span class="skill-chip">Visual Studio Code</span>
+                    <span class="skill-chip">Git &amp; GitHub</span>
+                    <span class="skill-chip">SSMS (SQL Server)</span>
+                    <span class="skill-chip">Cisco Packet Tracer</span>
+                    <span class="skill-chip">PlatformIO (ESP32)</span>
+                    <span class="skill-chip">Obsidian Markdown</span>
+                </div>
+            </div>
+
+            <div class="dark-card">
+                <h3><i class="fas fa-users" style="color:var(--neon-green);"></i> Soft Skills (Kỹ năng mềm)</h3>
+                <div class="skill-chip-list">
+                    <span class="skill-chip">Lên ý tưởng &amp; Tổ chức sự kiện (PRESTO)</span>
+                    <span class="skill-chip">Đàm phán tài trợ &amp; Thuê nhân sự</span>
+                    <span class="skill-chip">Làm việc nhóm (Git Workflow)</span>
+                    <span class="skill-chip">Tư duy giải quyết vấn đề</span>
+                    <span class="skill-chip">Tự nghiên cứu tài liệu tiếng Anh (IELTS B2)</span>
+                    <span class="skill-chip">Thuyết trình &amp; Bảo vệ đồ án</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MỤC 5: RESUME, CHỨNG CHỈ IELTS, ĐIỂM NỔI BẬT & BLOG ================= -->
+    <section class="section-dark" id="resume">
+        <div class="sec-header">
+            <span class="sec-tag">05 / Credentials &amp; Sharing</span>
+            <h2 class="sec-title">Hồ sơ CV, Chứng chỉ &amp; Góc chia sẻ</h2>
+        </div>
+
+        <div class="resume-banner">
+            <div>
+                <h3 style="font-size: 22px; margin-bottom: 6px;">Hồ sơ năng lực (Resume / CV) — Phạm Ngọc Nhân</h3>
+                <p style="color: var(--text-muted); font-size: 14.5px;">Xem chi tiết quá trình học tập tại VGU (CSE) &amp; LHU, hoạt động CLB PRESTO và các dự án mã nguồn mở.</p>
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap;">
+                <a href="cv.html" class="btn-yellow-main"><i class="fas fa-file-alt"></i> XEM CV (A4 / PDF)</a>
+                <a href="https://github.com/newbieincodde" target="_blank" rel="noopener noreferrer" class="btn-outline-dark"><i class="fab fa-github"></i> GITHUB</a>
+            </div>
+        </div>
+
+        <div class="about-grid" id="blog">
+            <div class="dark-card">
+                <h3><i class="fas fa-language" style="color:var(--bright-yellow);"></i> Chứng chỉ IELTS Academic (CEFR B2)</h3>
+                <p style="margin-top: 8px;">Overall Band Score <strong>5.5</strong> (Listening 6.5) — Đáp ứng tốt khả năng đọc hiểu tài liệu kỹ thuật &amp; giao tiếp học thuật.</p>
+                <div class="ielts-thumb-box" data-modal-img="assets/ielts-certificate.png" data-modal-title="Chứng chỉ IELTS Academic — Phạm Ngọc Nhân (Đã ẩn thông tin bảo mật)" role="button" tabindex="0" title="Nhấn để phóng to chứng chỉ IELTS">
+                    <img src="assets/ielts-certificate.png" alt="Chứng chỉ IELTS Academic của Phạm Ngọc Nhân (đã che thông tin cá nhân)">
+                    <div class="ielts-thumb-caption">
+                        <span><i class="fas fa-search-plus"></i> Phóng to chứng chỉ</span>
+                        <small style="color:#999;">Đã ẩn thông tin riêng tư</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dark-card">
+                <h3><i class="fas fa-bolt" style="color:var(--bright-yellow);"></i> Điểm nổi bật &amp; Giá trị cốt lõi</h3>
+                <ul>
+                    <li><strong>Sản phẩm chạy thực tế (Live Deploy):</strong> Cả 3 dự án trên GitHub đều được triển khai live để nhà tuyển dụng trải nghiệm trực tiếp thay vì chỉ đọc mô tả.</li>
+                    <li><strong>Tư duy kỹ thuật &amp; Thẩm mỹ:</strong> Kết hợp nền tảng <strong>CSE (VGU)</strong> + <strong>Kỹ thuật Phần mềm (LHU)</strong> với khả năng thiết kế giao diện 3D WebGL, SaaS Dashboard và hệ thống CSS Architecture bài bản.</li>
+                    <li><strong>Thực chiến làm việc nhóm:</strong> Thành thạo quy trình GitHub team workflow, đọc tài liệu tiếng Anh (<strong>IELTS 5.5 — B2</strong>) và vận hành sự kiện thực tế tại <strong>PRESTO</strong>.</li>
+                </ul>
+            </div>
+
+            <div class="dark-card">
+                <h3><i class="fas fa-pen-nib" style="color:var(--neon-green);"></i> Bài viết chuyên môn (Tech Notes)</h3>
+                <ul class="blog-notes-list">
+                    <li class="blog-note-item" data-article-id="medcare" role="button" tabindex="0">
+                        <strong>01. Phân hạng bệnh nhân &amp; CSS3 Transition thuần trong MedCare CRM</strong>
+                        <span>Nhấn để đọc chi tiết <i class="fas fa-arrow-right"></i></span>
+                    </li>
+                    <li class="blog-note-item" data-article-id="museum" role="button" tabindex="0">
+                        <strong>02. Kỹ thuật Unwoven 3D &amp; Raking Light bằng Three.js trong ÉTHÉRÉ Atelier</strong>
+                        <span>Nhấn để đọc chi tiết <i class="fas fa-arrow-right"></i></span>
+                    </li>
+                    <li class="blog-note-item" data-article-id="launchpad" role="button" tabindex="0">
+                        <strong>03. Tối ưu SVG Sprite &amp; Kéo-thả Stack AI không cần framework trong Tech Launchpad</strong>
+                        <span>Nhấn để đọc chi tiết <i class="fas fa-arrow-right"></i></span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MỤC 6: CONTACT ================= -->
+    <section class="section-alt" id="contact">
+        <div class="sec-header">
+            <span class="sec-tag">06 / Get In Touch</span>
+            <h2 class="sec-title">Liên hệ hợp tác (Contact)</h2>
+        </div>
+
+        <div class="contact-layout">
+            <div class="dark-card">
+                <h3>Thông tin kết nối trực tiếp</h3>
+                <p style="margin-bottom: 20px;">Nhà tuyển dụng, giảng viên hoặc bạn bè có thể liên hệ trực tiếp với mình qua các kênh dưới đây:</p>
+                <p style="margin-bottom: 12px;"><i class="fas fa-user" style="color:var(--bright-yellow); width:24px;"></i> <strong>Họ và tên:</strong> Phạm Ngọc Nhân</p>
+                <p style="margin-bottom: 12px;"><i class="fas fa-university" style="color:var(--bright-yellow); width:24px;"></i> <strong>Học tập:</strong> Khoa CNTT — Đại học Lạc Hồng (LHU) | Từng học CSE — VGU</p>
+                <p style="margin-bottom: 12px;"><i class="fab fa-github" style="color:var(--bright-yellow); width:24px;"></i> <strong>GitHub:</strong> <a href="https://github.com/newbieincodde" target="_blank" rel="noopener noreferrer" style="color:var(--neon-green);">github.com/newbieincodde</a></p>
+                <p style="margin-bottom: 12px;"><i class="fas fa-map-marker-alt" style="color:var(--bright-yellow); width:24px;"></i> <strong>Địa chỉ:</strong> Biên Hòa, Đồng Nai, Việt Nam</p>
+            </div>
+
+            <form class="contact-form" id="contact-form">
+                <input type="text" id="contact-name" placeholder="Họ và tên của bạn *" minlength="2" required>
+                <input type="email" id="contact-email" placeholder="Địa chỉ Email liên hệ *" required>
+                <textarea id="contact-message" rows="5" placeholder="Nội dung trao đổi hoặc cơ hội hợp tác dự án... *" minlength="5" required></textarea>
+                <button type="submit" class="btn-yellow-main" style="width:100%;">GỬI TIN NHẮN NGAY (SEND MESSAGE)</button>
+                <div class="form-feedback" id="contact-feedback" role="status" aria-live="polite"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+        <div>© 2026 Phạm Ngọc Nhân. All Rights Reserved.</div>
+        <div class="footer-links">
+            <a href="https://github.com/newbieincodde" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a href="#contact">LinkedIn</a>
+            <a href="#contact">Behance</a>
+            <a href="#contact">Dribbble</a>
+            <a href="#top" style="color:var(--bright-yellow); font-weight:700;">Back to Top ↑</a>
+        </div>
+    </footer>
+
+    <!-- ================= LIGHTBOX XEM ẢNH (IELTS & PRESTO) ================= -->
+    <div class="cert-modal" id="media-modal" aria-hidden="true">
+        <div class="cert-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
+            <div class="cert-modal-header">
+                <h4 id="media-modal-title"><i class="fas fa-image"></i> Xem ảnh</h4>
+                <button type="button" class="cert-modal-close" id="close-media-btn" aria-label="Đóng">✕</button>
+            </div>
+            <div class="cert-modal-body">
+                <img id="media-modal-img" src="" alt="Preview">
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MODAL ĐỌC BÀI VIẾT CHUYÊN MÔN ================= -->
+    <div class="cert-modal" id="article-modal" aria-hidden="true">
+        <div class="cert-modal-dialog article-dialog" role="dialog" aria-modal="true" aria-labelledby="article-modal-title">
+            <div class="cert-modal-header">
+                <h4 id="article-modal-title">Tech Note</h4>
+                <button type="button" class="cert-modal-close" id="close-article-btn" aria-label="Đóng">✕</button>
+            </div>
+            <div class="article-modal-body" id="article-modal-body"></div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
