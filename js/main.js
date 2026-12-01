@@ -365,10 +365,512 @@ function setupContactForm() {
     });
 }
 
+function initFloatingPillNav() {
+    const nav = document.getElementById("floating-nav");
+    const track = document.getElementById("pill-nav-track");
+    const indicator = document.getElementById("pill-active-indicator");
+    if (!nav || !track || !indicator) return;
+
+    const links = Array.from(track.querySelectorAll(".pill-nav-link"));
+    const targets = links
+        .map((link) => ({
+            link,
+            section: link.dataset.section || "",
+            el: document.getElementById(link.dataset.section || ""),
+        }))
+        .filter((item) => item.el);
+
+    let lockedSectionName = null;
+    let lockTimer = null;
+
+    function moveIndicatorTo(activeLink) {
+        if (!activeLink) return;
+        const left = activeLink.offsetLeft;
+        const width = activeLink.offsetWidth;
+        indicator.style.transform = `translate3d(${left}px, 0, 0)`;
+        indicator.style.width = `${width}px`;
+
+        if (track.scrollWidth > track.clientWidth + 4) {
+            const targetScroll = Math.max(0, left - track.clientWidth / 2 + width / 2);
+            track.scrollTo({ left: targetScroll, behavior: "smooth" });
+        }
+    }
+
+    function setActiveSection(sectionName) {
+        const matched = links.find((l) => l.dataset.section === sectionName);
+        if (!matched) return;
+        links.forEach((l) => l.classList.remove("active"));
+        matched.classList.add("active");
+        moveIndicatorTo(matched);
+    }
+
+    function releaseScrollSpyLock() {
+        lockedSectionName = null;
+        if (lockTimer) {
+            clearTimeout(lockTimer);
+            lockTimer = null;
+        }
+    }
+
+    function lockDuringSmoothScroll(sectionName) {
+        lockedSectionName = sectionName;
+        if (sectionName) setActiveSection(sectionName);
+        if (lockTimer) clearTimeout(lockTimer);
+        lockTimer = setTimeout(releaseScrollSpyLock, 1500);
+    }
+
+    function hasReachedLockedTarget() {
+        if (!lockedSectionName) return true;
+        if (lockedSectionName === "home") return window.scrollY <= 36;
+        const el = document.getElementById(lockedSectionName);
+        if (!el) return true;
+        const rect = el.getBoundingClientRect();
+        const atBottom =
+            lockedSectionName === "contact" &&
+            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 48;
+        return atBottom || Math.abs(rect.top - 88) <= 32;
+    }
+
+    function syncOnScroll() {
+        const y = window.scrollY;
+        nav.classList.toggle("is-visible", y > 130);
+
+        if (lockedSectionName) {
+            if (hasReachedLockedTarget()) {
+                releaseScrollSpyLock();
+            } else {
+                return;
+            }
+        }
+
+        const scrollMid = y + 180;
+        let current = targets[0];
+        if (window.innerHeight + y >= document.documentElement.scrollHeight - 40) {
+            current = targets[targets.length - 1];
+        } else {
+            for (const item of targets) {
+                const top = item.el.getBoundingClientRect().top + y;
+                if (scrollMid >= top) {
+                    current = item;
+                }
+            }
+        }
+
+        if (current) {
+            setActiveSection(current.section);
+        }
+    }
+
+    links.forEach((link) => {
+        link.addEventListener("click", (e) => {
+            const sectionId = link.dataset.section;
+            const targetEl = sectionId ? document.getElementById(sectionId) : null;
+            if (!targetEl) return;
+
+            e.preventDefault();
+            lockDuringSmoothScroll(sectionId);
+            if (sectionId === "home") {
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+            history.replaceState(null, "", `#${sectionId}`);
+        });
+    });
+
+    window.addEventListener("portfolio:navjump", (e) => {
+        if (e.detail && e.detail.section) {
+            lockDuringSmoothScroll(e.detail.section);
+        }
+    });
+
+    window.addEventListener("scrollend", () => {
+        if (hasReachedLockedTarget()) releaseScrollSpyLock();
+    }, { passive: true });
+    window.addEventListener("wheel", releaseScrollSpyLock, { passive: true });
+    window.addEventListener("touchstart", releaseScrollSpyLock, { passive: true });
+    window.addEventListener("scroll", syncOnScroll, { passive: true });
+    window.addEventListener("resize", () => {
+        const active = track.querySelector(".pill-nav-link.active");
+        moveIndicatorTo(active);
+    });
+    syncOnScroll();
+}
+
+function initTimelineHighlight() {
+    document.querySelectorAll(".timeline-list").forEach((list) => {
+        const items = Array.from(list.querySelectorAll(".timeline-item"));
+        items.forEach((item) => {
+            item.addEventListener("click", () => {
+                items.forEach((i) => i.classList.remove("is-active"));
+                item.classList.add("is-active");
+            });
+        });
+    });
+}
+
+function initPortfolioPortal() {
+    const letters = Array.from(document.querySelectorAll(".portal-letter"));
+    const lens = document.getElementById("portal-lens");
+    const badgeEl = document.getElementById("portal-lens-badge");
+    const titleEl = document.getElementById("portal-lens-title");
+    const descEl = document.getElementById("portal-lens-desc");
+    const linkEl = document.getElementById("portal-lens-link");
+    const locateEl = document.getElementById("portal-lens-locate");
+    const projectsGrid = document.querySelector(".projects-grid");
+
+    const portalChapters = [
+        {
+            badge: "P — Projects 3D (ÉTHÉRÉ Atelier)",
+            title: "ÉTHÉRÉ Atelier — Bảo tàng 3D WebGL với 50 kiệt tác",
+            desc: "Trải nghiệm 26-Ribbon Unwoven Loom Engine và chiếu sáng 3D Raking Light bằng Native ES Modules trên GitHub Pages.",
+            href: "https://newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E/",
+            ctaText: "Mở Live Demo ÉTHÉRÉ 3D",
+            external: true,
+            locateHref: "#project-museum",
+            locateText: "Xem thẻ dự án trên trang",
+        },
+        {
+            badge: "O — Organization (PRESTO @ VGU)",
+            title: "PRESTO — VGU PR & Event Team",
+            desc: "Lên ý tưởng sự kiện, tìm vật tư hậu cần, kết nối nhà tài trợ và booking MC cho VGU Running Day 2024 & ÉCLAT.",
+            href: "#presto-spotlight",
+            ctaText: "Đi tới mục PRESTO Spotlight",
+            external: false,
+        },
+        {
+            badge: "R — Responsive AI UI (Aetheria AI)",
+            title: "Aetheria AI | Tech Launchpad",
+            desc: "Landing page AI với CSS Grid & Flexbox, hiệu ứng Neon liên tục, SVG Sprite đồng nhất và kéo-thả lắp ráp stack AI.",
+            href: "https://newbieincodde.github.io/Tech-Launchpad/",
+            ctaText: "Mở Live Demo Aetheria AI",
+            external: true,
+            locateHref: "#project-launchpad",
+            locateText: "Xem thẻ dự án trên trang",
+        },
+        {
+            badge: "T — Tech Stack & Skills",
+            title: "JavaScript ES6+, Three.js, Python, SQL Server & Cisco",
+            desc: "Tổng hợp đầy đủ kỹ năng lập trình, công cụ phát triển và kỹ năng mềm làm việc nhóm theo Git Workflow.",
+            href: "#skills",
+            ctaText: "Đi tới bảng Kỹ năng",
+            external: false,
+        },
+        {
+            badge: "F — Field Adventures",
+            title: "Lên núi, xuống biển, xuyên rừng & vào hang động",
+            desc: "8 hành trình khám phá thiên nhiên thực tế rèn luyện sức bền, sự linh hoạt và năng lượng sáng tạo ngoài giảng đường.",
+            href: "#adventures",
+            ctaText: "Đi tới mục Hành trình",
+            external: false,
+        },
+        {
+            badge: "O — Off-Clock Sports & Esports",
+            title: "Futsal VGU, LHP League, Bida, Taekwondo & Esports",
+            desc: "Cân bằng cuộc sống với Liên Minh Huyền Thoại, Valorant, đá banh giải sinh viên, bida và giải trí cùng bạn bè.",
+            href: "#hobbies-showcase",
+            ctaText: "Đi tới Thể thao & Giải trí",
+            external: false,
+        },
+        {
+            badge: "L — Language (IELTS 5.5 — B2)",
+            title: "Chứng chỉ IELTS Academic 5.5 (Listening 6.5)",
+            desc: "Đáp ứng khả năng đọc hiểu tài liệu kỹ thuật, đặc tả công nghệ và làm việc trong môi trường học thuật tiếng Anh.",
+            href: "#ielts-modal",
+            ctaText: "Mở ảnh Chứng chỉ IELTS",
+            modalTriggerSelector: "#ielts-card [data-modal-img]",
+            locateHref: "#ielts-card",
+            locateText: "Đi tới mục Chứng chỉ",
+        },
+        {
+            badge: "I — Interactive SaaS (MedCare CRM)",
+            title: "MedCare CRM — Hệ thống quản lý phòng khám 8 phân hệ",
+            desc: "Quản lý 50 hồ sơ bệnh nhân mẫu, thuật toán phân hạng Đồng – Bạc – Vàng, biểu đồ Chart.js và xuất CSV.",
+            href: "https://newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-/",
+            ctaText: "Mở Live Demo MedCare CRM",
+            external: true,
+            locateHref: "#project-medcare",
+            locateText: "Xem thẻ dự án trên trang",
+        },
+        {
+            badge: "O — Origin & Education (LHU • VGU)",
+            title: "Kỹ thuật Phần mềm (LHU) & Nền tảng CSE (VGU)",
+            desc: "Quá trình học tập ngành Công nghệ Thông tin tại LHU kết hợp nền tảng Khoa học máy tính (CSE) tại Đại học Việt Đức.",
+            href: "#timeline-education",
+            ctaText: "Đi tới Timeline Học vấn",
+            external: false,
+        },
+    ];
+
+    let activeChapter = portalChapters[0];
+    let focusCleanupTimer = null;
+
+    function highlightTargetOnArrival(targetEl) {
+        if (!targetEl) return;
+
+        if (focusCleanupTimer) {
+            clearTimeout(focusCleanupTimer);
+            focusCleanupTimer = null;
+        }
+        document.querySelectorAll(".is-portal-focused").forEach((el) => el.classList.remove("is-portal-focused"));
+        if (projectsGrid) projectsGrid.classList.remove("has-focused-card");
+
+        if (targetEl.classList.contains("project-card") && projectsGrid) {
+            projectsGrid.classList.add("has-focused-card");
+            targetEl.classList.add("is-portal-focused");
+            focusCleanupTimer = setTimeout(() => {
+                targetEl.classList.remove("is-portal-focused");
+                projectsGrid.classList.remove("has-focused-card");
+                focusCleanupTimer = null;
+            }, 3400);
+        } else {
+            targetEl.classList.remove("portal-target-flash");
+            void targetEl.offsetWidth;
+            targetEl.classList.add("portal-target-flash");
+            focusCleanupTimer = setTimeout(() => {
+                targetEl.classList.remove("portal-target-flash");
+                focusCleanupTimer = null;
+            }, 2600);
+        }
+    }
+
+    function jumpToInternalTarget(targetId) {
+        if (!targetId || !targetId.startsWith("#")) return;
+        const targetEl = document.querySelector(targetId);
+        if (!targetEl) return;
+
+        const parentSection = targetEl.closest("section[id]");
+        if (parentSection) {
+            window.dispatchEvent(new CustomEvent("portfolio:navjump", { detail: { section: parentSection.id } }));
+        }
+
+        targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", targetId);
+
+        let triggered = false;
+        const triggerOnce = () => {
+            if (triggered) return;
+            triggered = true;
+            highlightTargetOnArrival(targetEl);
+        };
+        const arrivalProbe = () => {
+            const top = targetEl.getBoundingClientRect().top;
+            if (Math.abs(top - 100) <= 65) {
+                triggerOnce();
+            }
+        };
+        window.addEventListener("scrollend", triggerOnce, { once: true, passive: true });
+        window.addEventListener("scroll", arrivalProbe, { passive: true });
+        setTimeout(() => {
+            window.removeEventListener("scroll", arrivalProbe);
+            triggerOnce();
+        }, 900);
+    }
+
+    function renderChapter(data) {
+        activeChapter = data;
+        badgeEl.textContent = data.badge;
+        titleEl.textContent = data.title;
+        descEl.textContent = data.desc;
+
+        const iconClass = data.external ? "fas fa-external-link-alt" : data.modalTriggerSelector ? "fas fa-certificate" : "fas fa-arrow-right";
+        linkEl.href = data.href;
+        linkEl.innerHTML = `${data.ctaText} <i class="${iconClass}"></i>`;
+        if (data.external) {
+            linkEl.target = "_blank";
+            linkEl.rel = "noopener noreferrer";
+        } else {
+            linkEl.removeAttribute("target");
+            linkEl.removeAttribute("rel");
+        }
+
+        if (locateEl) {
+            if (data.locateHref) {
+                locateEl.style.display = "inline-flex";
+                locateEl.href = data.locateHref;
+                locateEl.innerHTML = `${data.locateText} <i class="fas fa-arrow-down"></i>`;
+            } else {
+                locateEl.style.display = "none";
+            }
+        }
+    }
+
+    if (letters.length && lens && badgeEl && titleEl && descEl && linkEl) {
+        renderChapter(portalChapters[0]);
+
+        letters.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const idx = Number(btn.dataset.letterIdx);
+                const data = portalChapters[idx];
+                if (!data) return;
+
+                letters.forEach((l) => {
+                    l.classList.remove("active");
+                    l.setAttribute("aria-selected", "false");
+                });
+                btn.classList.add("active");
+                btn.setAttribute("aria-selected", "true");
+
+                renderChapter(data);
+                lens.classList.remove("is-switching");
+                void lens.offsetWidth;
+                lens.classList.add("is-switching");
+                setTimeout(() => lens.classList.remove("is-switching"), 130);
+            });
+        });
+
+        linkEl.addEventListener("click", (e) => {
+            if (activeChapter.external) return;
+            if (activeChapter.modalTriggerSelector) {
+                e.preventDefault();
+                const trigger = document.querySelector(activeChapter.modalTriggerSelector);
+                if (trigger) trigger.click();
+                return;
+            }
+            const targetId = linkEl.getAttribute("href");
+            if (targetId && targetId.startsWith("#")) {
+                e.preventDefault();
+                jumpToInternalTarget(targetId);
+            }
+        });
+
+        if (locateEl) {
+            locateEl.addEventListener("click", (e) => {
+                const targetId = locateEl.getAttribute("href");
+                if (targetId && targetId.startsWith("#")) {
+                    e.preventDefault();
+                    jumpToInternalTarget(targetId);
+                }
+            });
+        }
+    }
+}
+
+function initGuestbook() {
+    const form = document.getElementById("guestbook-form");
+    const wall = document.getElementById("guestbook-wall");
+    const modePill = document.getElementById("guestbook-mode-pill");
+    if (!form || !wall) return;
+
+    const STORAGE_KEY = "pnn_portfolio_guestbook_v1";
+    const supabaseCfg = window.PORTFOLIO_SUPABASE_CONFIG || null;
+
+    function readLocalNotes() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function writeLocalNotes(notes) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+        } catch {
+            // Ignore storage quota issues cleanly
+        }
+    }
+
+    function renderNotes(notes) {
+        wall.innerHTML = "";
+        if (!notes.length) {
+            const empty = document.createElement("div");
+            empty.className = "gb-empty-state";
+            empty.innerHTML = "<i class=\"fas fa-feather-alt\"></i>Chưa có lời nhắn nào được lưu trên trình duyệt này — hãy là người đầu tiên để lại dấu ấn!";
+            wall.appendChild(empty);
+            return;
+        }
+
+        notes.forEach((note) => {
+            const card = document.createElement("div");
+            card.className = "gb-note-card";
+
+            const top = document.createElement("div");
+            top.className = "gb-note-top";
+
+            const authorWrap = document.createElement("div");
+            authorWrap.className = "gb-note-author";
+            const strong = document.createElement("strong");
+            strong.textContent = note.author;
+            const roleTag = document.createElement("span");
+            roleTag.className = "gb-role-tag";
+            roleTag.textContent = note.role;
+            authorWrap.append(strong, roleTag);
+
+            const metaWrap = document.createElement("div");
+            metaWrap.className = "gb-note-meta";
+            const dateSpan = document.createElement("span");
+            dateSpan.textContent = note.date;
+            metaWrap.appendChild(dateSpan);
+
+            if (note.localId) {
+                const delBtn = document.createElement("button");
+                delBtn.type = "button";
+                delBtn.className = "gb-delete-btn";
+                delBtn.title = "Xóa lời nhắn này";
+                delBtn.innerHTML = "<i class=\"fas fa-trash-alt\"></i>";
+                delBtn.addEventListener("click", () => {
+                    const updated = readLocalNotes().filter((n) => n.localId !== note.localId);
+                    writeLocalNotes(updated);
+                    renderNotes(updated);
+                });
+                metaWrap.appendChild(delBtn);
+            }
+
+            top.append(authorWrap, metaWrap);
+
+            const body = document.createElement("p");
+            body.className = "gb-note-body";
+            body.textContent = note.message;
+
+            card.append(top, body);
+            wall.appendChild(card);
+        });
+    }
+
+    if (supabaseCfg && supabaseCfg.url && supabaseCfg.anonKey && modePill) {
+        modePill.innerHTML = "<i class=\"fas fa-cloud\"></i> Đã kết nối Supabase Realtime";
+    }
+
+    renderNotes(readLocalNotes());
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const authorEl = document.getElementById("gb-author");
+        const roleEl = document.getElementById("gb-role");
+        const textEl = document.getElementById("gb-text");
+        if (!authorEl || !roleEl || !textEl) return;
+
+        const author = authorEl.value.trim();
+        const role = roleEl.value;
+        const message = textEl.value.trim();
+        if (author.length < 2 || message.length < 3) return;
+
+        const entry = {
+            localId: `${Date.now()}-${Math.random().toString(16).slice(2, 7)}`,
+            author,
+            role,
+            message,
+            date: new Date().toLocaleDateString("vi-VN"),
+        };
+
+        const notes = [entry, ...readLocalNotes()].slice(0, 30);
+        writeLocalNotes(notes);
+        renderNotes(notes);
+        form.reset();
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     initAnimatedBackground();
     initTypingRole();
     setupMediaModal();
     setupArticleModal();
     setupContactForm();
+    initFloatingPillNav();
+    initTimelineHighlight();
+    initPortfolioPortal();
+    initGuestbook();
 });
