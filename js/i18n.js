@@ -33,8 +33,8 @@
             // Tech Strip
             "strip.title": "POWERED BY TECH STACK",
 
-            // Section 01: Portfolio
-            "sec1.tag": "01 / Selected Works",
+            // Section 03: Portfolio
+            "sec1.tag": "03 / Selected Works",
             "sec1.title": "Dự án tiêu biểu (Portfolio Case Studies)",
             "p1.title": "ÉTHÉRÉ Atelier — 3D Digital Museum",
             "p1.b1": "<strong>• Vấn đề:</strong> Tái hiện trải nghiệm tham quan bảo tàng nghệ thuật xúc giác (từ phù điêu đá Assyria, sơn dầu Van Gogh đến thảm dệt) trực tiếp trên trình duyệt với ánh sáng chân thực.",
@@ -51,35 +51,53 @@
             "proj.liveDemo": "Trải nghiệm Live Demo <i class=\"fas fa-external-link-alt\"></i>",
             "proj.github": "Xem trên GitHub <i class=\"fas fa-arrow-right\"></i>",
 
-            // Section 02: About, Timeline & PRESTO
-            "sec2.tag": "02 / My Story &amp; Background",
+            // Section 01: About, Timeline & PRESTO
+            "sec2.tag": "01 / My Story &amp; Background",
             "sec2.title": "Giới thiệu, Học vấn &amp; Kinh nghiệm",
             "about.storyTitle": "About Me — Quan niệm Kỹ thuật Phần mềm",
             "about.storyBody": "Xin chào! Mình là <strong>Phạm Ngọc Nhân</strong>. Mình theo đuổi con đường Kỹ thuật Phần mềm với quan niệm: mỗi dòng code không chỉ để máy tính chạy được, mà còn phải giải quyết trọn vẹn bài toán thực tế của người dùng với giao diện trực quan, mượt mà và giàu cảm xúc nhất.",
             "edu.headTitle": "Education Timeline",
             "edu.headSub": "Nền tảng học thuật &amp; chứng chỉ",
             "edu.1.badge": "Hiện tại",
+            "edu.1.date": "10/08/2026 – Hiện tại",
             "edu.1.title": "Đại học Lạc Hồng (LHU)",
+            "edu.1.sub": "Công nghệ Thông tin / Kỹ thuật Phần mềm • Biên Hòa, Đồng Nai",
             "edu.1.desc": "Sinh viên ngành Công nghệ Thông tin / Kỹ thuật Phần mềm — tập trung phát triển sản phẩm Web thực chiến &amp; kiến trúc phần mềm.",
+            "edu.1.chip1": "Kỹ thuật Phần mềm",
+            "edu.1.chip2": "Web Thực chiến",
+            "edu.1.chip3": "Kiến trúc PM",
             "edu.2.badge": "VGU • CSE",
+            "edu.2.date": "Từ 13/10/2024",
             "edu.2.title": "Đại học Việt Đức (VGU)",
+            "edu.2.sub": "Ngành Khoa học máy tính (CSE) • Bình Dương",
             "edu.2.desc": "Từng theo học ngành <strong>CSE</strong> (Khoa học máy tính) — rèn luyện tư duy nền tảng, đọc hiểu giáo trình chuẩn quốc tế.",
+            "edu.2.chip2": "Thuật toán nền tảng",
+            "edu.2.chip3": "Giáo trình Quốc tế",
             "edu.3.badge": "Chứng chỉ",
             "edu.3.title": "IELTS 5.5 (B2) &amp; Đào tạo chuyên môn",
+            "edu.3.sub": "IELTS Academic • Cisco Networking • T-SQL • CTDL & GT",
             "edu.3.desc": "<strong>IELTS Academic 5.5 (CEFR B2)</strong>, Mạng máy tính Cisco Networking Academy, Cấu trúc dữ liệu &amp; Giải thuật, Lập trình CSDL SQL Server.",
             "edu.ieltsBtn": "<i class=\"fas fa-certificate\"></i> Xem chứng chỉ IELTS (B2)",
             "edu.ieltsModalTitle": "Chứng chỉ IELTS Academic — Phạm Ngọc Nhân (Đã ẩn thông tin bảo mật)",
             "exp.headTitle": "Experience Timeline",
             "exp.headSub": "Dự án, quy trình nhóm &amp; sự kiện",
             "exp.1.badge": "Live Products",
+            "exp.1.date": "3 Sản phẩm Live",
             "exp.1.title": "Frontend &amp; Interactive Web Dev",
+            "exp.1.sub": "Thiết kế & Triển khai trên GitHub Pages",
             "exp.1.desc": "Xây dựng &amp; triển khai live 3 sản phẩm trên GitHub Pages (<em>ÉTHÉRÉ Atelier 3D</em>, <em>Aetheria AI</em>, <em>MedCare CRM</em>) bằng Three.js, CSS Architecture &amp; JS ES6+.",
+            "exp.1.cta": "<i class=\"fas fa-arrow-down\"></i> Xem 3 dự án live",
             "exp.2.badge": "Git Workflow",
+            "exp.2.date": "Team Collaboration",
             "exp.2.title": "Quản lý Dự án Nhóm Web Design",
+            "exp.2.sub": "Điều phối mã nguồn & Kiểm soát phiên bản",
             "exp.2.desc": "Thiết lập quy trình làm việc nhóm trên GitHub, phân nhánh (branch), duyệt Pull Request và hợp nhất code chuẩn chỉnh.",
-            "exp.3.badge": "VGU Club",
+            "exp.3.badge": "Campus Club",
+            "exp.3.date": "VGU • Từ 10/2024",
             "exp.3.title": "PRESTO — VGU PR & Event Team",
             "exp.3.desc": "Trực tiếp tham gia lên ý tưởng sự kiện, tìm nguồn vật tư hậu cần, kết nối nhà tài trợ/đầu tư và thuê MC cho các chương trình lớn tại VGU.",
+            "exp.3.chip3": "Tài trợ & Booking MC",
+            "exp.3.cta": "<i class=\"fas fa-arrow-down\"></i> Xem PRESTO Spotlight",
 
             "presto.pill": "Campus Club • VGU PR &amp; Event Team",
             "presto.title": "PRESTO — Nơi biến ý tưởng sự kiện thành hiện thực",
@@ -95,8 +113,8 @@
             "presto.cap3": "VGU Event Hall",
             "presto.cap4": "4 Ban chuyên môn PRESTO",
 
-            // Section 03: Life Beyond Code
-            "sec3.tag": "03 / Life Beyond Code",
+            // Section 06: Life Beyond Code
+            "sec3.tag": "06 / Life Beyond Code",
             "sec3.title": "Ngoài lề giảng đường — Những chuyến đi &amp; Phiêu lưu",
             "adv.pill": "Mountains • Sea • Forest • Caves",
             "adv.title": "Lên núi, xuống biển, xuyên rừng hay vào hang động — Ở đâu cũng là trải nghiệm",
@@ -130,8 +148,8 @@
             "hob.cap7": "Bida",
             "hob.cap8": "Đánh bài giải trí",
 
-            // Section 04: Skills
-            "sec4.tag": "04 / Capabilities",
+            // Section 02: Skills
+            "sec4.tag": "02 / Capabilities",
             "sec4.title": "Kỹ năng &amp; Công cụ (Skills)",
             "sk.hardTitle": "<i class=\"fas fa-code\" style=\"color:var(--neon-green);\"></i> Hard Skills (Chuyên môn)",
             "sk.toolsTitle": "<i class=\"fas fa-wrench\" style=\"color:var(--bright-yellow);\"></i> Công cụ sử dụng (Tools)",
@@ -143,13 +161,13 @@
             "sk.soft5": "Tự nghiên cứu tài liệu tiếng Anh (IELTS B2)",
             "sk.soft6": "Thuyết trình &amp; Bảo vệ đồ án",
 
-            // Section 04B: Portal Matrix
-            "sec4b.tag": "04B / Portfolio Matrix",
+            // Section 05: Portal Matrix
+            "sec4b.tag": "05 / Portfolio Matrix",
             "sec4b.title": "Tổng hợp điểm nhấn PORTFOLIO",
             "portal.sublead": "Chọn từng ký tự bên dưới để lọc nhanh mảng dự án, kỹ năng hoặc hoạt động thực tế của Phạm Ngọc Nhân.",
 
-            // Section 05: Resume, IELTS, Strengths & Tech Notes
-            "sec5.tag": "05 / Credentials &amp; Sharing",
+            // Section 04: Resume, IELTS, Strengths & Tech Notes
+            "sec5.tag": "04 / Credentials &amp; Sharing",
             "sec5.title": "Hồ sơ CV, Chứng chỉ &amp; Góc chia sẻ",
             "res.title": "Hồ sơ năng lực (Resume / CV) — Phạm Ngọc Nhân",
             "res.sub": "Xem chi tiết quá trình học tập tại VGU (CSE) &amp; LHU, hoạt động CLB PRESTO và các dự án mã nguồn mở.",
@@ -170,8 +188,8 @@
             "notes.3.title": "03. Tối ưu SVG Sprite &amp; Kéo-thả Stack AI không cần framework trong Tech Launchpad",
             "notes.readMore": "Nhấn để đọc chi tiết <i class=\"fas fa-arrow-right\"></i>",
 
-            // Section 06: Contact & Guestbook
-            "sec6.tag": "06 / Get In Touch",
+            // Section 07: Contact & Guestbook
+            "sec6.tag": "07 / Get In Touch",
             "sec6.title": "Liên hệ hợp tác (Contact)",
             "ct.infoTitle": "Thông tin kết nối trực tiếp",
             "ct.infoSub": "Nhà tuyển dụng, giảng viên hoặc bạn bè có thể liên hệ trực tiếp với mình qua các kênh dưới đây:",
@@ -226,9 +244,9 @@
             "cv.gitLi": "Thiết lập kho lưu trữ GitHub cho nhóm, quản lý nhánh (branch), duyệt Pull Request và hợp nhất mã nguồn sạch.",
             "cv.secEdu": "<i class=\"fas fa-graduation-cap\"></i> Học vấn",
             "cv.eduLhuName": "Đại học Lạc Hồng (LHU)",
-            "cv.eduLhuDesc": "Ngành Công nghệ Thông tin / Kỹ thuật Phần mềm (Đang theo học)",
+            "cv.eduLhuDesc": "Ngành Công nghệ Thông tin / Kỹ thuật Phần mềm (10/08/2026 – Hiện tại)",
             "cv.eduVguName": "Đại học Việt Đức (VGU)",
-            "cv.eduVguDesc": "Từng theo học ngành <strong>CSE</strong> (Khoa học máy tính)",
+            "cv.eduVguDesc": "Từng theo học ngành <strong>CSE</strong> (Khoa học máy tính) • Từ 13/10/2024",
             "cv.secSkills": "<i class=\"fas fa-code\"></i> Kỹ năng chuyên môn",
             "cv.skFeLabel": "Frontend &amp; Đồ họa Web",
             "cv.skDbLabel": "Lập trình &amp; CSDL",
@@ -270,8 +288,8 @@
             // Tech Strip
             "strip.title": "POWERED BY TECH STACK",
 
-            // Section 01: Portfolio
-            "sec1.tag": "01 / Selected Works",
+            // Section 03: Portfolio
+            "sec1.tag": "03 / Selected Works",
             "sec1.title": "Featured Projects (Portfolio Case Studies)",
             "p1.title": "ÉTHÉRÉ Atelier — 3D Digital Museum",
             "p1.b1": "<strong>• Challenge:</strong> Recreate a tactile art museum experience (from Assyrian stone reliefs and Van Gogh impasto paintings to woven tapestries) directly in the browser with realistic lighting.",
@@ -288,35 +306,53 @@
             "proj.liveDemo": "Open Live Demo <i class=\"fas fa-external-link-alt\"></i>",
             "proj.github": "View on GitHub <i class=\"fas fa-arrow-right\"></i>",
 
-            // Section 02: About, Timeline & PRESTO
-            "sec2.tag": "02 / My Story &amp; Background",
+            // Section 01: About, Timeline & PRESTO
+            "sec2.tag": "01 / My Story &amp; Background",
             "sec2.title": "About Me, Education &amp; Experience",
             "about.storyTitle": "About Me — Software Engineering Philosophy",
             "about.storyBody": "Hi there! I'm <strong>Phạm Ngọc Nhân</strong>. I approach Software Engineering with one clear principle: every line of code should not just run cleanly for the machine, but also solve real user needs through an intuitive, fluid, and memorable interface.",
             "edu.headTitle": "Education Timeline",
             "edu.headSub": "Academic background &amp; certifications",
             "edu.1.badge": "Current",
+            "edu.1.date": "Aug 10, 2026 – Present",
             "edu.1.title": "Lac Hong University (LHU)",
+            "edu.1.sub": "IT / Software Engineering • Bien Hoa, Dong Nai",
             "edu.1.desc": "IT / Software Engineering undergraduate focused on real-world Web development and practical software architecture.",
+            "edu.1.chip1": "Software Engineering",
+            "edu.1.chip2": "Full-stack Web",
+            "edu.1.chip3": "Software Architecture",
             "edu.2.badge": "VGU • CSE",
+            "edu.2.date": "From Oct 13, 2024",
             "edu.2.title": "Vietnamese-German University (VGU)",
+            "edu.2.sub": "Computer Science (CSE) • Binh Duong",
             "edu.2.desc": "Studied <strong>CSE</strong> (Computer Science) — building strong algorithmic foundations and working fluently with international textbooks.",
+            "edu.2.chip2": "Core Algorithms",
+            "edu.2.chip3": "Int'l Curriculum",
             "edu.3.badge": "Certifications",
             "edu.3.title": "IELTS 5.5 (B2) &amp; Technical Training",
+            "edu.3.sub": "IELTS Academic • Cisco Networking • T-SQL • DSA",
             "edu.3.desc": "<strong>IELTS Academic 5.5 (CEFR B2)</strong>, Cisco Networking Academy, Data Structures &amp; Algorithms, and SQL Server Database Programming.",
             "edu.ieltsBtn": "<i class=\"fas fa-certificate\"></i> View IELTS Certificate (B2)",
             "edu.ieltsModalTitle": "IELTS Academic Certificate — Phạm Ngọc Nhân (Sensitive details masked)",
             "exp.headTitle": "Experience Timeline",
             "exp.headSub": "Live projects, team workflow &amp; campus events",
             "exp.1.badge": "Live Products",
+            "exp.1.date": "3 Live Demos",
             "exp.1.title": "Frontend &amp; Interactive Web Dev",
+            "exp.1.sub": "Designed & Deployed on GitHub Pages",
             "exp.1.desc": "Designed and deployed 3 live products on GitHub Pages (<em>ÉTHÉRÉ Atelier 3D</em>, <em>Aetheria AI</em>, <em>MedCare CRM</em>) using Three.js, structured CSS &amp; JS ES6+.",
+            "exp.1.cta": "<i class=\"fas fa-arrow-down\"></i> View 3 Live Projects",
             "exp.2.badge": "Git Workflow",
+            "exp.2.date": "Team Collaboration",
             "exp.2.title": "Web Design Team Lead",
+            "exp.2.sub": "Source Control & Code Integration",
             "exp.2.desc": "Set up team GitHub repository workflows, branching strategy, Pull Request reviews, and clean code merges.",
-            "exp.3.badge": "VGU Club",
+            "exp.3.badge": "Campus Club",
+            "exp.3.date": "VGU • From 10/2024",
             "exp.3.title": "PRESTO — VGU PR & Event Team",
             "exp.3.desc": "Contributed directly to event ideation, logistics sourcing, sponsor outreach, and professional MC booking for major programs at VGU.",
+            "exp.3.chip3": "Sponsorship & MCs",
+            "exp.3.cta": "<i class=\"fas fa-arrow-down\"></i> View PRESTO Spotlight",
 
             "presto.pill": "Campus Club • VGU PR &amp; Event Team",
             "presto.title": "PRESTO — Turning Event Concepts into Reality",
@@ -332,8 +368,8 @@
             "presto.cap3": "VGU Event Hall",
             "presto.cap4": "PRESTO 4 Core Teams",
 
-            // Section 03: Life Beyond Code
-            "sec3.tag": "03 / Life Beyond Code",
+            // Section 06: Life Beyond Code
+            "sec3.tag": "06 / Life Beyond Code",
             "sec3.title": "Beyond the Classroom — Journeys &amp; Adventures",
             "adv.pill": "Mountains • Sea • Forest • Caves",
             "adv.title": "From mountain peaks and oceans to deep forests and caves",
@@ -367,8 +403,8 @@
             "hob.cap7": "Billiards",
             "hob.cap8": "Casual Card Games",
 
-            // Section 04: Skills
-            "sec4.tag": "04 / Capabilities",
+            // Section 02: Skills
+            "sec4.tag": "02 / Capabilities",
             "sec4.title": "Technical Skills &amp; Toolbox",
             "sk.hardTitle": "<i class=\"fas fa-code\" style=\"color:var(--neon-green);\"></i> Hard Skills (Engineering)",
             "sk.toolsTitle": "<i class=\"fas fa-wrench\" style=\"color:var(--bright-yellow);\"></i> Developer Tools",
@@ -380,13 +416,13 @@
             "sk.soft5": "English Technical Documentation (IELTS B2)",
             "sk.soft6": "Presentations &amp; Project Defense",
 
-            // Section 04B: Portal Matrix
-            "sec4b.tag": "04B / Portfolio Matrix",
+            // Section 05: Portal Matrix
+            "sec4b.tag": "05 / Portfolio Matrix",
             "sec4b.title": "Interactive PORTFOLIO Matrix",
             "portal.sublead": "Pick any letter below to explore a specific highlight across my projects, skills, credentials, and activities.",
 
-            // Section 05: Resume, IELTS, Strengths & Tech Notes
-            "sec5.tag": "05 / Credentials &amp; Sharing",
+            // Section 04: Resume, IELTS, Strengths & Tech Notes
+            "sec5.tag": "04 / Credentials &amp; Sharing",
             "sec5.title": "Resume, Certifications &amp; Tech Notes",
             "res.title": "Curriculum Vitae (Resume / CV) — Phạm Ngọc Nhân",
             "res.sub": "Review full details of my studies at VGU (CSE) &amp; LHU, PRESTO event leadership, and open-source projects.",
@@ -407,8 +443,8 @@
             "notes.3.title": "03. SVG Sprite Optimization &amp; Framework-free Stack Builder in Tech Launchpad",
             "notes.readMore": "Read article <i class=\"fas fa-arrow-right\"></i>",
 
-            // Section 06: Contact & Guestbook
-            "sec6.tag": "06 / Get In Touch",
+            // Section 07: Contact & Guestbook
+            "sec6.tag": "07 / Get In Touch",
             "sec6.title": "Contact & Collaboration",
             "ct.infoTitle": "Direct Contact Details",
             "ct.infoSub": "Recruiters, lecturers, or peers can reach out directly via the channels below:",
@@ -463,9 +499,9 @@
             "cv.gitLi": "Set up shared GitHub repositories, managed feature branches, reviewed Pull Requests, and ensured clean merges.",
             "cv.secEdu": "<i class=\"fas fa-graduation-cap\"></i> Education",
             "cv.eduLhuName": "Lac Hong University (LHU)",
-            "cv.eduLhuDesc": "IT / Software Engineering (Currently enrolled)",
+            "cv.eduLhuDesc": "IT / Software Engineering (Aug 10, 2026 – Present)",
             "cv.eduVguName": "Vietnamese-German University (VGU)",
-            "cv.eduVguDesc": "Studied <strong>CSE</strong> (Computer Science)",
+            "cv.eduVguDesc": "Studied <strong>CSE</strong> (Computer Science) • From Oct 13, 2024",
             "cv.secSkills": "<i class=\"fas fa-code\"></i> Technical Skills",
             "cv.skFeLabel": "Frontend &amp; Web Graphics",
             "cv.skDbLabel": "Programming &amp; Databases",

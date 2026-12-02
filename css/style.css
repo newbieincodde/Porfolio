@@ -1627,40 +1627,55 @@ section[id],
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    padding-left: 16px;
+    gap: 16px;
+    padding-left: 0;
 }
 
 .timeline-list::before {
     content: "";
     position: absolute;
-    left: 29px;
-    top: 18px;
-    bottom: 18px;
+    left: 34px;
+    top: 26px;
+    bottom: 26px;
     width: 2px;
-    background: linear-gradient(180deg, rgba(0, 230, 64, 0.45), rgba(245, 224, 3, 0.2), rgba(255, 255, 255, 0.08));
+    background: linear-gradient(180deg, rgba(0, 230, 64, 0.55), rgba(0, 230, 64, 0.25), rgba(255, 255, 255, 0.08));
+}
+
+.timeline-card-exp .timeline-list::before {
+    background: linear-gradient(180deg, rgba(245, 224, 3, 0.58), rgba(245, 224, 3, 0.25), rgba(255, 255, 255, 0.08));
 }
 
 .timeline-item {
     position: relative;
     display: flex;
     gap: 16px;
-    padding: 16px 18px 16px 0;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid #1e2620;
     border-radius: 8px;
-    transition: background 0.25s ease, transform 0.25s ease;
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     outline: none;
 }
 
 .timeline-item:hover,
+.timeline-item.is-active,
 .timeline-item:focus-visible {
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(0, 230, 64, 0.045);
+    border-color: rgba(0, 230, 64, 0.34);
+}
+
+.timeline-card-exp .timeline-item:hover,
+.timeline-card-exp .timeline-item.is-active,
+.timeline-card-exp .timeline-item:focus-visible {
+    background: rgba(245, 224, 3, 0.045);
+    border-color: rgba(245, 224, 3, 0.38);
 }
 
 .tl-num {
     position: relative;
     z-index: 2;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background: #141916;
     border: 1.5px solid #2f3b32;
@@ -1683,8 +1698,26 @@ section[id],
     box-shadow: 0 0 14px rgba(0, 230, 64, 0.45);
 }
 
+.timeline-card-exp .timeline-item.is-active .tl-num,
+.timeline-card-exp .timeline-item:hover .tl-num {
+    background: var(--bright-yellow);
+    border-color: var(--bright-yellow);
+    color: #000000;
+    box-shadow: 0 0 14px rgba(245, 224, 3, 0.45);
+}
+
 .tl-content {
     flex: 1;
+    min-width: 0;
+}
+
+.tl-top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
 }
 
 .tl-badge {
@@ -1694,21 +1727,43 @@ section[id],
     text-transform: uppercase;
     letter-spacing: 0.9px;
     color: var(--neon-green);
-    background: rgba(0, 230, 64, 0.1);
-    padding: 2px 9px;
+    background: rgba(0, 230, 64, 0.12);
+    padding: 3px 10px;
     border-radius: 999px;
-    margin-bottom: 6px;
 }
 
 .tl-badge.yellow {
     color: var(--bright-yellow);
-    background: rgba(245, 224, 3, 0.12);
+    background: rgba(245, 224, 3, 0.13);
+}
+
+.tl-date {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #9ba89f;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid #262e28;
+    padding: 2px 9px;
+    border-radius: 4px;
+    letter-spacing: 0.3px;
 }
 
 .tl-content h4 {
     font-size: 16.5px;
     color: var(--text-white);
-    margin-bottom: 5px;
+    margin-bottom: 3px;
+}
+
+.tl-sub {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #8ee8a4;
+    margin-bottom: 8px;
+}
+
+.timeline-card-exp .tl-sub {
+    color: #efe275;
 }
 
 .tl-content p {
@@ -1719,6 +1774,48 @@ section[id],
 
 .tl-content strong {
     color: var(--text-white);
+}
+
+.tl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 11px;
+}
+
+.tl-chip {
+    font-size: 11px;
+    font-weight: 600;
+    color: #c8d2cb;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid #273029;
+    padding: 3px 9px;
+    border-radius: 4px;
+}
+
+.tl-actions {
+    margin-top: 12px;
+}
+
+.btn-tl-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bright-yellow);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: rgba(245, 224, 3, 0.08);
+    border: 1px solid rgba(245, 224, 3, 0.32);
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-tl-link:hover {
+    background: rgba(245, 224, 3, 0.16);
+    border-color: var(--bright-yellow);
+    transform: translateY(-1px);
 }
 
 /* ================= INTERACTIVE PORTFOLIO MATRIX (ĐỒNG BỘ THEME TỐI) ================= */
