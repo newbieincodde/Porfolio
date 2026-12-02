@@ -63,6 +63,22 @@ body {
     color: #ffffff;
 }
 
+.lang-cv-btn {
+    gap: 5px;
+}
+
+.lang-cv-btn [data-lang-opt] {
+    color: #7c8980;
+}
+
+.lang-cv-btn [data-lang-opt].is-selected {
+    color: var(--yellow);
+}
+
+.lang-cv-btn .lang-sep {
+    color: #555;
+}
+
 .toolbar-btn.primary {
     background: var(--yellow);
     color: #000000;

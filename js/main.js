@@ -180,18 +180,41 @@ function initTypingRole() {
     const target = document.getElementById("typing-role");
     if (!target) return;
 
-    const roles = [
-        "Software Engineering Student @ LHU",
-        "Ngành Khoa học máy tính (CSE) @ VGU",
-        "Web Developer & Three.js 3D Graphics",
-        "PRESTO — VGU PR & Event Organizer",
-    ];
+    const rolesByLang = {
+        vi: [
+            "Software Engineering Student @ LHU",
+            "Ngành Khoa học máy tính (CSE) @ VGU",
+            "Web Developer & Three.js 3D Graphics",
+            "PRESTO — VGU PR & Event Organizer",
+        ],
+        en: [
+            "Software Engineering Student @ LHU",
+            "Computer Science (CSE) @ VGU",
+            "Web Developer & Three.js 3D Graphics",
+            "PRESTO — VGU PR & Event Organizer",
+        ],
+    };
+
+    function getRoles() {
+        const lang = window.PORTFOLIO_I18N ? window.PORTFOLIO_I18N.getLang() : "vi";
+        return rolesByLang[lang] || rolesByLang.vi;
+    }
+
     let roleIdx = 0;
-    let charIdx = roles[0].length;
+    let charIdx = getRoles()[0].length;
     let deleting = true;
 
+    window.addEventListener("portfolio:langchange", () => {
+        const roles = getRoles();
+        roleIdx = roleIdx % roles.length;
+        charIdx = roles[roleIdx].length;
+        target.textContent = roles[roleIdx];
+        deleting = true;
+    });
+
     function tick() {
-        const current = roles[roleIdx];
+        const roles = getRoles();
+        const current = roles[roleIdx % roles.length];
         if (deleting) {
             charIdx--;
             target.textContent = current.slice(0, charIdx);
@@ -225,9 +248,10 @@ function setupMediaModal() {
     if (!modal || !modalImg || !modalTitle) return;
 
     function openModal(src, title) {
+        const fallbackTitle = window.PORTFOLIO_I18N && window.PORTFOLIO_I18N.getLang() === "en" ? "Image Preview" : "Xem ảnh";
         modalImg.src = src;
         modalImg.alt = title || "Preview";
-        modalTitle.textContent = title || "Xem ảnh";
+        modalTitle.textContent = title || fallbackTitle;
         modal.classList.add("open");
         modal.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
@@ -241,12 +265,12 @@ function setupMediaModal() {
 
     document.querySelectorAll("[data-modal-img]").forEach((trigger) => {
         trigger.addEventListener("click", () => {
-            openModal(trigger.dataset.modalImg, trigger.dataset.modalTitle);
+            openModal(trigger.getAttribute("data-modal-img"), trigger.getAttribute("data-modal-title"));
         });
         trigger.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
                 e.preventDefault();
-                openModal(trigger.dataset.modalImg, trigger.dataset.modalTitle);
+                openModal(trigger.getAttribute("data-modal-img"), trigger.getAttribute("data-modal-title"));
             }
         });
     });
@@ -267,42 +291,81 @@ function setupArticleModal() {
     const closeBtn = document.getElementById("close-article-btn");
     if (!modal || !titleEl || !bodyEl) return;
 
-    const articles = {
-        medcare: {
-            title: "01. Phân hạng bệnh nhân & CSS3 Transition thuần trong MedCare CRM",
-            paragraphs: [
-                "Trong đồ án MedCare CRM (8 phân hệ quản trị phòng khám), bài toán đặt ra là làm sao chạy hoàn toàn trên trình duyệt với LocalStorage mà vẫn mượt như một ứng dụng SaaS thực thụ.",
-                "Về giao diện khảo sát CSAT, mình kết hợp 3 hiệu ứng CSS3 Transition thuần: Hover nâng thẻ nổi, Accordion mở rộng nhận xét bằng max-height + cubic-bezier(0.16, 1, 0.3, 1), và Progress Bar chạy mượt khi tải trang.",
-                "Về logic nghiệp vụ, hàm classifyPatient(totalSpent) tự động phân hạng bệnh nhân theo ngưỡng chi tiêu (Vàng >= 15 triệu, Bạc 5–15 triệu, Đồng < 5 triệu) và cập nhật trực tiếp lên biểu đồ Doughnut của Chart.js."
-            ],
-            link: "https://newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-/",
-            linkText: "Mở MedCare CRM Live Demo"
+    const articlesByLang = {
+        vi: {
+            medcare: {
+                title: "01. Phân hạng bệnh nhân & CSS3 Transition thuần trong MedCare CRM",
+                paragraphs: [
+                    "Trong đồ án MedCare CRM (8 phân hệ quản trị phòng khám), bài toán đặt ra là làm sao chạy hoàn toàn trên trình duyệt với LocalStorage mà vẫn mượt như một ứng dụng SaaS thực thụ.",
+                    "Về giao diện khảo sát CSAT, mình kết hợp 3 hiệu ứng CSS3 Transition thuần: Hover nâng thẻ nổi, Accordion mở rộng nhận xét bằng max-height + cubic-bezier(0.16, 1, 0.3, 1), và Progress Bar chạy mượt khi tải trang.",
+                    "Về logic nghiệp vụ, hàm classifyPatient(totalSpent) tự động phân hạng bệnh nhân theo ngưỡng chi tiêu (Vàng >= 15 triệu, Bạc 5–15 triệu, Đồng < 5 triệu) và cập nhật trực tiếp lên biểu đồ Doughnut của Chart.js.",
+                ],
+                link: "https://newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-/",
+                linkText: "Mở MedCare CRM Live Demo",
+            },
+            museum: {
+                title: "02. Kỹ thuật Unwoven 3D & Raking Light bằng Three.js trong ÉTHÉRÉ Atelier",
+                paragraphs: [
+                    "ÉTHÉRÉ Atelier là thử nghiệm tái hiện chiều sâu vật liệu (đá phù điêu Assyria, sơn dầu impasto của Van Gogh, tranh khắc gỗ Ukiyo-e và thảm dệt Phục hưng) ngay trên nền web.",
+                    "Hệ thống sử dụng Three.js kết hợp Import Map (Native ES Modules) để không phụ thuộc bundler phức tạp, kèm 26-Ribbon Unwoven Loom Engine tạo hiệu ứng tách dải sợi 3D khi cuộn.",
+                    "Ngoài ra, chế độ 3D Raking Light cho phép thay đổi góc chiếu sáng xiên (12°, 18°, 45°, 75°) để làm nổi bật từng vết đục và gờ sơn trên bề mặt tác phẩm.",
+                ],
+                link: "https://newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E/",
+                linkText: "Mở ÉTHÉRÉ Atelier 3D",
+            },
+            launchpad: {
+                title: "03. Tối ưu SVG Sprite & Kéo-thả Stack AI trong Tech Launchpad",
+                paragraphs: [
+                    "Khi xây dựng Aetheria AI | Tech Launchpad, mình muốn tránh phụ thuộc nhiều thư viện icon nặng mà vẫn đảm bảo nét sắc đồng đều trên mọi độ phân giải màn hình.",
+                    "Giải pháp là gom toàn bộ icon vào một SVG <symbol> sprite ẩn trong HTML và tái sử dụng qua <use>, giảm số request mạng và dễ đồng bộ màu Neon theo CSS variables.",
+                    "Kết hợp CSS Grid/Flexbox, hiệu ứng cuộn AOS và khu vực kéo-thả lắp ráp stack AI giúp người dùng tương tác trực tiếp ngay tại landing page.",
+                ],
+                link: "https://newbieincodde.github.io/Tech-Launchpad/",
+                linkText: "Mở Aetheria AI | Tech Launchpad",
+            },
         },
-        museum: {
-            title: "02. Kỹ thuật Unwoven 3D & Raking Light bằng Three.js trong ÉTHÉRÉ Atelier",
-            paragraphs: [
-                "ÉTHÉRÉ Atelier là thử nghiệm tái hiện chiều sâu vật liệu (đá phù điêu Assyria, sơn dầu impasto của Van Gogh, tranh khắc gỗ Ukiyo-e và thảm dệt Phục hưng) ngay trên nền web.",
-                "Hệ thống sử dụng Three.js kết hợp Import Map (Native ES Modules) để không phụ thuộc bundler phức tạp, kèm 26-Ribbon Unwoven Loom Engine tạo hiệu ứng tách dải sợi 3D khi cuộn.",
-                "Ngoài ra, chế độ 3D Raking Light cho phép thay đổi góc chiếu sáng xiên (12°, 18°, 45°, 75°) để làm nổi bật từng vết đục và gờ sơn trên bề mặt tác phẩm."
-            ],
-            link: "https://newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E/",
-            linkText: "Mở ÉTHÉRÉ Atelier 3D"
+        en: {
+            medcare: {
+                title: "01. Patient Tiering & Pure CSS3 Transitions in MedCare CRM",
+                paragraphs: [
+                    "In the MedCare CRM project (8 clinic management modules), the engineering goal was running everything smoothly standalone in-browser with LocalStorage while feeling like a production SaaS tool.",
+                    "For the CSAT survey UI, I combined 3 pure CSS3 Transitions: card elevation on hover, smooth Accordion expansion via max-height + cubic-bezier(0.16, 1, 0.3, 1), and animated page-load Progress Bars.",
+                    "On the business-logic side, classifyPatient(totalSpent) automatically segments patients into Gold (>= 15M VND), Silver (5–15M VND), and Bronze (< 5M VND) tiers and updates Chart.js Doughnut charts in real time.",
+                ],
+                link: "https://newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-/",
+                linkText: "Open MedCare CRM Live Demo",
+            },
+            museum: {
+                title: "02. Unwoven 3D & Raking Light Techniques with Three.js in ÉTHÉRÉ Atelier",
+                paragraphs: [
+                    "ÉTHÉRÉ Atelier experiments with tactile surface depth—from Assyrian stone reliefs and Van Gogh impasto oils to Ukiyo-e woodblocks and Renaissance tapestries—directly inside the browser.",
+                    "It pairs Three.js with Native ES Modules (Import Map) to eliminate heavy bundler overhead, alongside a 26-Ribbon Unwoven Loom Engine that splits artwork strips smoothly in 3D on scroll.",
+                    "A dynamic 3D Raking Light mode shifts grazing illumination angles (12°, 18°, 45°, 75°) to reveal subtle chisel marks and layered brush strokes.",
+                ],
+                link: "https://newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E/",
+                linkText: "Open ÉTHÉRÉ Atelier 3D",
+            },
+            launchpad: {
+                title: "03. SVG Sprite Optimization & Drag-and-Drop Stack Builder in Tech Launchpad",
+                paragraphs: [
+                    "While building Aetheria AI | Tech Launchpad, I wanted crisp resolution-independent icons without loading bloated icon font libraries.",
+                    "All icons were consolidated into a hidden SVG <symbol> sprite embedded once in HTML and referenced via <use>, minimizing network requests and syncing cleanly with Neon CSS variables.",
+                    "Combined with CSS Grid/Flexbox, AOS scroll motion, and an interactive drag-and-drop AI stack configurator, visitors can experiment right on the landing page.",
+                ],
+                link: "https://newbieincodde.github.io/Tech-Launchpad/",
+                linkText: "Open Aetheria AI | Tech Launchpad",
+            },
         },
-        launchpad: {
-            title: "03. Tối ưu SVG Sprite & Kéo-thả Stack AI trong Tech Launchpad",
-            paragraphs: [
-                "Khi xây dựng Aetheria AI | Tech Launchpad, mình muốn tránh phụ thuộc nhiều thư viện icon nặng mà vẫn đảm bảo nét sắc đồng đều trên mọi độ phân giải màn hình.",
-                "Giải pháp là gom toàn bộ icon vào một SVG <symbol> sprite ẩn trong HTML và tái sử dụng qua <use>, giảm số request mạng và dễ đồng bộ màu Neon theo CSS variables.",
-                "Kết hợp CSS Grid/Flexbox, hiệu ứng cuộn AOS và khu vực kéo-thả lắp ráp stack AI giúp người dùng tương tác trực tiếp ngay tại landing page."
-            ],
-            link: "https://newbieincodde.github.io/Tech-Launchpad/",
-            linkText: "Mở Aetheria AI | Tech Launchpad"
-        }
     };
 
+    let currentArticleId = null;
+
     function openArticle(id) {
+        const lang = window.PORTFOLIO_I18N ? window.PORTFOLIO_I18N.getLang() : "vi";
+        const articles = articlesByLang[lang] || articlesByLang.vi;
         const data = articles[id];
         if (!data) return;
+        currentArticleId = id;
         titleEl.textContent = data.title;
         bodyEl.innerHTML = "";
         data.paragraphs.forEach((text) => {
@@ -325,10 +388,17 @@ function setupArticleModal() {
     }
 
     function closeArticle() {
+        currentArticleId = null;
         modal.classList.remove("open");
         modal.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
     }
+
+    window.addEventListener("portfolio:langchange", () => {
+        if (currentArticleId && modal.classList.contains("open")) {
+            openArticle(currentArticleId);
+        }
+    });
 
     document.querySelectorAll("[data-article-id]").forEach((el) => {
         el.addEventListener("click", () => openArticle(el.dataset.articleId));
@@ -358,8 +428,11 @@ function setupContactForm() {
         e.preventDefault();
         const name = document.getElementById("contact-name").value.trim();
         const email = document.getElementById("contact-email").value.trim();
+        const isEn = window.PORTFOLIO_I18N && window.PORTFOLIO_I18N.getLang() === "en";
 
-        feedback.textContent = `Cảm ơn ${name}! Lời nhắn từ ${email} đã được ghi nhận. Phạm Ngọc Nhân sẽ phản hồi bạn sớm nhất.`;
+        feedback.textContent = isEn
+            ? `Thank you, ${name}! Your message from ${email} has been recorded. Phạm Ngọc Nhân will get back to you shortly.`
+            : `Cảm ơn ${name}! Lời nhắn từ ${email} đã được ghi nhận. Phạm Ngọc Nhân sẽ phản hồi bạn sớm nhất.`;
         feedback.className = "form-feedback show success";
         form.reset();
     });
@@ -494,6 +567,10 @@ function initFloatingPillNav() {
         const active = track.querySelector(".pill-nav-link.active");
         moveIndicatorTo(active);
     });
+    window.addEventListener("portfolio:langchange", () => {
+        const active = track.querySelector(".pill-nav-link.active");
+        moveIndicatorTo(active);
+    });
     syncOnScroll();
 }
 
@@ -519,90 +596,180 @@ function initPortfolioPortal() {
     const locateEl = document.getElementById("portal-lens-locate");
     const projectsGrid = document.querySelector(".projects-grid");
 
-    const portalChapters = [
-        {
-            badge: "P — Projects 3D (ÉTHÉRÉ Atelier)",
-            title: "ÉTHÉRÉ Atelier — Bảo tàng 3D WebGL với 50 kiệt tác",
-            desc: "Trải nghiệm 26-Ribbon Unwoven Loom Engine và chiếu sáng 3D Raking Light bằng Native ES Modules trên GitHub Pages.",
-            href: "https://newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E/",
-            ctaText: "Mở Live Demo ÉTHÉRÉ 3D",
-            external: true,
-            locateHref: "#project-museum",
-            locateText: "Xem thẻ dự án trên trang",
-        },
-        {
-            badge: "O — Organization (PRESTO @ VGU)",
-            title: "PRESTO — VGU PR & Event Team",
-            desc: "Lên ý tưởng sự kiện, tìm vật tư hậu cần, kết nối nhà tài trợ và booking MC cho VGU Running Day 2024 & ÉCLAT.",
-            href: "#presto-spotlight",
-            ctaText: "Đi tới mục PRESTO Spotlight",
-            external: false,
-        },
-        {
-            badge: "R — Responsive AI UI (Aetheria AI)",
-            title: "Aetheria AI | Tech Launchpad",
-            desc: "Landing page AI với CSS Grid & Flexbox, hiệu ứng Neon liên tục, SVG Sprite đồng nhất và kéo-thả lắp ráp stack AI.",
-            href: "https://newbieincodde.github.io/Tech-Launchpad/",
-            ctaText: "Mở Live Demo Aetheria AI",
-            external: true,
-            locateHref: "#project-launchpad",
-            locateText: "Xem thẻ dự án trên trang",
-        },
-        {
-            badge: "T — Tech Stack & Skills",
-            title: "JavaScript ES6+, Three.js, Python, SQL Server & Cisco",
-            desc: "Tổng hợp đầy đủ kỹ năng lập trình, công cụ phát triển và kỹ năng mềm làm việc nhóm theo Git Workflow.",
-            href: "#skills",
-            ctaText: "Đi tới bảng Kỹ năng",
-            external: false,
-        },
-        {
-            badge: "F — Field Adventures",
-            title: "Lên núi, xuống biển, xuyên rừng & vào hang động",
-            desc: "8 hành trình khám phá thiên nhiên thực tế rèn luyện sức bền, sự linh hoạt và năng lượng sáng tạo ngoài giảng đường.",
-            href: "#adventures",
-            ctaText: "Đi tới mục Hành trình",
-            external: false,
-        },
-        {
-            badge: "O — Off-Clock Sports & Esports",
-            title: "Futsal VGU, LHP League, Bida, Taekwondo & Esports",
-            desc: "Cân bằng cuộc sống với Liên Minh Huyền Thoại, Valorant, đá banh giải sinh viên, bida và giải trí cùng bạn bè.",
-            href: "#hobbies-showcase",
-            ctaText: "Đi tới Thể thao & Giải trí",
-            external: false,
-        },
-        {
-            badge: "L — Language (IELTS 5.5 — B2)",
-            title: "Chứng chỉ IELTS Academic 5.5 (Listening 6.5)",
-            desc: "Đáp ứng khả năng đọc hiểu tài liệu kỹ thuật, đặc tả công nghệ và làm việc trong môi trường học thuật tiếng Anh.",
-            href: "#ielts-modal",
-            ctaText: "Mở ảnh Chứng chỉ IELTS",
-            modalTriggerSelector: "#ielts-card [data-modal-img]",
-            locateHref: "#ielts-card",
-            locateText: "Đi tới mục Chứng chỉ",
-        },
-        {
-            badge: "I — Interactive SaaS (MedCare CRM)",
-            title: "MedCare CRM — Hệ thống quản lý phòng khám 8 phân hệ",
-            desc: "Quản lý 50 hồ sơ bệnh nhân mẫu, thuật toán phân hạng Đồng – Bạc – Vàng, biểu đồ Chart.js và xuất CSV.",
-            href: "https://newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-/",
-            ctaText: "Mở Live Demo MedCare CRM",
-            external: true,
-            locateHref: "#project-medcare",
-            locateText: "Xem thẻ dự án trên trang",
-        },
-        {
-            badge: "O — Origin & Education (LHU • VGU)",
-            title: "Kỹ thuật Phần mềm (LHU) & Nền tảng CSE (VGU)",
-            desc: "Quá trình học tập ngành Công nghệ Thông tin tại LHU kết hợp nền tảng Khoa học máy tính (CSE) tại Đại học Việt Đức.",
-            href: "#timeline-education",
-            ctaText: "Đi tới Timeline Học vấn",
-            external: false,
-        },
-    ];
+    const portalChaptersByLang = {
+        vi: [
+            {
+                badge: "P — Projects 3D (ÉTHÉRÉ Atelier)",
+                title: "ÉTHÉRÉ Atelier — Bảo tàng 3D WebGL với 50 kiệt tác",
+                desc: "Trải nghiệm 26-Ribbon Unwoven Loom Engine và chiếu sáng 3D Raking Light bằng Native ES Modules trên GitHub Pages.",
+                href: "https://newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E/",
+                ctaText: "Mở Live Demo ÉTHÉRÉ 3D",
+                external: true,
+                locateHref: "#project-museum",
+                locateText: "Xem thẻ dự án trên trang",
+            },
+            {
+                badge: "O — Organization (PRESTO @ VGU)",
+                title: "PRESTO — VGU PR & Event Team",
+                desc: "Lên ý tưởng sự kiện, tìm vật tư hậu cần, kết nối nhà tài trợ và booking MC cho VGU Running Day 2024 & ÉCLAT.",
+                href: "#presto-spotlight",
+                ctaText: "Đi tới mục PRESTO Spotlight",
+                external: false,
+            },
+            {
+                badge: "R — Responsive AI UI (Aetheria AI)",
+                title: "Aetheria AI | Tech Launchpad",
+                desc: "Landing page AI với CSS Grid & Flexbox, hiệu ứng Neon liên tục, SVG Sprite đồng nhất và kéo-thả lắp ráp stack AI.",
+                href: "https://newbieincodde.github.io/Tech-Launchpad/",
+                ctaText: "Mở Live Demo Aetheria AI",
+                external: true,
+                locateHref: "#project-launchpad",
+                locateText: "Xem thẻ dự án trên trang",
+            },
+            {
+                badge: "T — Tech Stack & Skills",
+                title: "JavaScript ES6+, Three.js, Python, SQL Server & Cisco",
+                desc: "Tổng hợp đầy đủ kỹ năng lập trình, công cụ phát triển và kỹ năng mềm làm việc nhóm theo Git Workflow.",
+                href: "#skills",
+                ctaText: "Đi tới bảng Kỹ năng",
+                external: false,
+            },
+            {
+                badge: "F — Field Adventures",
+                title: "Lên núi, xuống biển, xuyên rừng & vào hang động",
+                desc: "8 hành trình khám phá thiên nhiên thực tế rèn luyện sức bền, sự linh hoạt và năng lượng sáng tạo ngoài giảng đường.",
+                href: "#adventures",
+                ctaText: "Đi tới mục Hành trình",
+                external: false,
+            },
+            {
+                badge: "O — Off-Clock Sports & Esports",
+                title: "Futsal VGU, LHP League, Bida, Taekwondo & Esports",
+                desc: "Cân bằng cuộc sống với Liên Minh Huyền Thoại, Valorant, đá banh giải sinh viên, bida và giải trí cùng bạn bè.",
+                href: "#hobbies-showcase",
+                ctaText: "Đi tới Thể thao & Giải trí",
+                external: false,
+            },
+            {
+                badge: "L — Language (IELTS 5.5 — B2)",
+                title: "Chứng chỉ IELTS Academic 5.5 (Listening 6.5)",
+                desc: "Đáp ứng khả năng đọc hiểu tài liệu kỹ thuật, đặc tả công nghệ và làm việc trong môi trường học thuật tiếng Anh.",
+                href: "#ielts-modal",
+                ctaText: "Mở ảnh Chứng chỉ IELTS",
+                modalTriggerSelector: "#ielts-card [data-modal-img]",
+                locateHref: "#ielts-card",
+                locateText: "Đi tới mục Chứng chỉ",
+            },
+            {
+                badge: "I — Interactive SaaS (MedCare CRM)",
+                title: "MedCare CRM — Hệ thống quản lý phòng khám 8 phân hệ",
+                desc: "Quản lý 50 hồ sơ bệnh nhân mẫu, thuật toán phân hạng Đồng – Bạc – Vàng, biểu đồ Chart.js và xuất CSV.",
+                href: "https://newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-/",
+                ctaText: "Mở Live Demo MedCare CRM",
+                external: true,
+                locateHref: "#project-medcare",
+                locateText: "Xem thẻ dự án trên trang",
+            },
+            {
+                badge: "O — Origin & Education (LHU • VGU)",
+                title: "Kỹ thuật Phần mềm (LHU) & Nền tảng CSE (VGU)",
+                desc: "Quá trình học tập ngành Công nghệ Thông tin tại LHU kết hợp nền tảng Khoa học máy tính (CSE) tại Đại học Việt Đức.",
+                href: "#timeline-education",
+                ctaText: "Đi tới Timeline Học vấn",
+                external: false,
+            },
+        ],
+        en: [
+            {
+                badge: "P — Projects 3D (ÉTHÉRÉ Atelier)",
+                title: "ÉTHÉRÉ Atelier — WebGL 3D Museum with 50 Masterpieces",
+                desc: "Experience the 26-Ribbon Unwoven Loom Engine and dynamic 3D Raking Light running via Native ES Modules on GitHub Pages.",
+                href: "https://newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E/",
+                ctaText: "Open ÉTHÉRÉ 3D Live Demo",
+                external: true,
+                locateHref: "#project-museum",
+                locateText: "Locate project card",
+            },
+            {
+                badge: "O — Organization (PRESTO @ VGU)",
+                title: "PRESTO — VGU PR & Event Team",
+                desc: "Contributed to event ideation, logistics sourcing, sponsor outreach, and MC booking for VGU Running Day 2024 & ÉCLAT.",
+                href: "#presto-spotlight",
+                ctaText: "Go to PRESTO Spotlight",
+                external: false,
+            },
+            {
+                badge: "R — Responsive AI UI (Aetheria AI)",
+                title: "Aetheria AI | Tech Launchpad",
+                desc: "Dark Neon AI product launchpad built with CSS Grid/Flexbox, unified SVG Sprite, and an interactive drag-and-drop stack builder.",
+                href: "https://newbieincodde.github.io/Tech-Launchpad/",
+                ctaText: "Open Aetheria AI Live Demo",
+                external: true,
+                locateHref: "#project-launchpad",
+                locateText: "Locate project card",
+            },
+            {
+                badge: "T — Tech Stack & Skills",
+                title: "JavaScript ES6+, Three.js, Python, SQL Server & Cisco",
+                desc: "Overview of my technical engineering stack, developer tools, and collaborative Git Workflow soft skills.",
+                href: "#skills",
+                ctaText: "Go to Skills Matrix",
+                external: false,
+            },
+            {
+                badge: "F — Field Adventures",
+                title: "Mountains, Ocean Snorkeling, Forests & Caves",
+                desc: "8 real-world outdoor expeditions cultivating stamina, adaptability, and creative energy beyond the screen.",
+                href: "#adventures",
+                ctaText: "Go to Adventures",
+                external: false,
+            },
+            {
+                badge: "O — Off-Clock Sports & Esports",
+                title: "Futsal VGU, LHP League, Billiards, Taekwondo & Esports",
+                desc: "Recharging through League of Legends, Valorant, university futsal & football tournaments, billiards, and casual games.",
+                href: "#hobbies-showcase",
+                ctaText: "Go to Sports & Esports",
+                external: false,
+            },
+            {
+                badge: "L — Language (IELTS 5.5 — B2)",
+                title: "IELTS Academic 5.5 Certificate (Listening 6.5)",
+                desc: "Supports strong comprehension of English engineering specifications, technical documentation, and international collaboration.",
+                href: "#ielts-modal",
+                ctaText: "View IELTS Certificate",
+                modalTriggerSelector: "#ielts-card [data-modal-img]",
+                locateHref: "#ielts-card",
+                locateText: "Go to Credentials",
+            },
+            {
+                badge: "I — Interactive SaaS (MedCare CRM)",
+                title: "MedCare CRM — 8-Module Healthcare CRM",
+                desc: "Manages 50 sample patient records, Bronze–Silver–Gold tier logic, Chart.js revenue analytics, and CSV exports.",
+                href: "https://newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-/",
+                ctaText: "Open MedCare CRM Live Demo",
+                external: true,
+                locateHref: "#project-medcare",
+                locateText: "Locate project card",
+            },
+            {
+                badge: "O — Origin & Education (LHU • VGU)",
+                title: "Software Engineering (LHU) & CSE Foundation (VGU)",
+                desc: "Combining practical IT/Software Engineering at LHU with Computer Science (CSE) coursework at VGU.",
+                href: "#timeline-education",
+                ctaText: "Go to Education Timeline",
+                external: false,
+            },
+        ],
+    };
 
-    let activeChapter = portalChapters[0];
+    function getChapters() {
+        const lang = window.PORTFOLIO_I18N ? window.PORTFOLIO_I18N.getLang() : "vi";
+        return portalChaptersByLang[lang] || portalChaptersByLang.vi;
+    }
+
+    let activeIdx = 0;
+    let activeChapter = getChapters()[0];
     let focusCleanupTimer = null;
 
     function highlightTargetOnArrival(targetEl) {
@@ -696,13 +863,14 @@ function initPortfolioPortal() {
     }
 
     if (letters.length && lens && badgeEl && titleEl && descEl && linkEl) {
-        renderChapter(portalChapters[0]);
+        renderChapter(getChapters()[0]);
 
         letters.forEach((btn) => {
             btn.addEventListener("click", () => {
                 const idx = Number(btn.dataset.letterIdx);
-                const data = portalChapters[idx];
+                const data = getChapters()[idx];
                 if (!data) return;
+                activeIdx = idx;
 
                 letters.forEach((l) => {
                     l.classList.remove("active");
@@ -717,6 +885,11 @@ function initPortfolioPortal() {
                 lens.classList.add("is-switching");
                 setTimeout(() => lens.classList.remove("is-switching"), 130);
             });
+        });
+
+        window.addEventListener("portfolio:langchange", () => {
+            const data = getChapters()[activeIdx] || getChapters()[0];
+            if (data) renderChapter(data);
         });
 
         linkEl.addEventListener("click", (e) => {
@@ -773,12 +946,19 @@ function initGuestbook() {
         }
     }
 
+    function t(key, fallback) {
+        return window.PORTFOLIO_I18N ? window.PORTFOLIO_I18N.t(key) : fallback;
+    }
+
     function renderNotes(notes) {
         wall.innerHTML = "";
         if (!notes.length) {
             const empty = document.createElement("div");
             empty.className = "gb-empty-state";
-            empty.innerHTML = "<i class=\"fas fa-feather-alt\"></i>Chưa có lời nhắn nào được lưu trên trình duyệt này — hãy là người đầu tiên để lại dấu ấn!";
+            empty.innerHTML = t(
+                "gb.empty",
+                "<i class=\"fas fa-feather-alt\"></i>Chưa có lời nhắn nào được lưu trên trình duyệt này — hãy là người đầu tiên để lại dấu ấn!"
+            );
             wall.appendChild(empty);
             return;
         }
@@ -809,7 +989,7 @@ function initGuestbook() {
                 const delBtn = document.createElement("button");
                 delBtn.type = "button";
                 delBtn.className = "gb-delete-btn";
-                delBtn.title = "Xóa lời nhắn này";
+                delBtn.title = t("gb.deleteTitle", "Xóa lời nhắn này");
                 delBtn.innerHTML = "<i class=\"fas fa-trash-alt\"></i>";
                 delBtn.addEventListener("click", () => {
                     const updated = readLocalNotes().filter((n) => n.localId !== note.localId);
@@ -830,11 +1010,22 @@ function initGuestbook() {
         });
     }
 
-    if (supabaseCfg && supabaseCfg.url && supabaseCfg.anonKey && modePill) {
-        modePill.innerHTML = "<i class=\"fas fa-cloud\"></i> Đã kết nối Supabase Realtime";
+    function syncModePill() {
+        if (!modePill) return;
+        if (supabaseCfg && supabaseCfg.url && supabaseCfg.anonKey) {
+            modePill.innerHTML = t("gb.modeCloud", "<i class=\"fas fa-cloud\"></i> Đã kết nối Supabase Realtime");
+        } else {
+            modePill.innerHTML = t("gb.modeLocal", "<i class=\"fas fa-database\"></i> Lưu cục bộ trên trình duyệt (Static Ready)");
+        }
     }
 
+    syncModePill();
     renderNotes(readLocalNotes());
+
+    window.addEventListener("portfolio:langchange", () => {
+        syncModePill();
+        renderNotes(readLocalNotes());
+    });
 
     form.addEventListener("submit", (e) => {
         e.preventDefault();
