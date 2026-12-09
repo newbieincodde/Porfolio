@@ -23,7 +23,7 @@
             // Hero
             "hero.headline": "Phạm Ngọc Nhân",
             "hero.roleLine": "Sinh viên Kỹ thuật Phần mềm — Đại học Lạc Hồng (LHU)",
-            "hero.subtext": "Mình thiết kế và lập trình các ứng dụng web tương tác, không gian triển lãm <strong>Three.js / WebGL</strong> và hệ thống SaaS chạy trực tiếp trên trình duyệt, kết hợp kỷ luật thuật toán với năng lượng từ những chuyến đi thực địa và hoạt động sự kiện tại <strong>PRESTO</strong>.",
+            "hero.subtext": "Xin chào! Mình là <strong>Phạm Ngọc Nhân</strong> — một sinh viên yêu thích việc biến những ý tưởng trên giấy thành sản phẩm số có ích và giàu cảm xúc. Mình thích học hỏi từ những trải nghiệm thực tế, luôn giữ sự tò mò và chỉn chu trong từng chi tiết nhỏ nhất mà mình tạo ra.",
             "hero.ctaWork": "Khám phá 3 dự án live",
             "hero.ctaStory": "Học vấn & Lộ trình",
             "strip.title": "Công nghệ cốt lõi",
@@ -284,7 +284,7 @@
             // Hero
             "hero.headline": "Phạm Ngọc Nhân",
             "hero.roleLine": "Software Engineering Student — Lac Hong University (LHU)",
-            "hero.subtext": "I design and engineer interactive web applications, <strong>Three.js / WebGL</strong> exhibition spaces, and browser-native SaaS tools — pairing algorithmic discipline with real-world energy from field expeditions and campus event leadership at <strong>PRESTO</strong>.",
+            "hero.subtext": "Hi! I'm <strong>Phạm Ngọc Nhân</strong> — a Software Engineering student who loves turning ideas on paper into thoughtful, meaningful digital experiences. I learn best through real-world challenges and bring curiosity, care, and attention to detail to everything I build.",
             "hero.ctaWork": "Explore 3 Live Projects",
             "hero.ctaStory": "Education & Journey",
             "strip.title": "Core Technologies",
