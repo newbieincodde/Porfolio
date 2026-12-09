@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRESTO — Hành trình Tổ chức Sự kiện tại VGU | Phạm Ngọc Nhân</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@700;800&family=JetBrains+Mono:wght@500;600&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-basalt: #090d0b;
+            --bg-card: rgba(16, 25, 20, 0.72);
+            --border-dark: rgba(184, 201, 192, 0.16);
+            --border-strong: rgba(184, 201, 192, 0.30);
+            --ink-light: #f2f6f3;
+            --ink-secondary: #b8c9c0;
+            --signal-lime: #2ee656;
+            --signal-lime-ink: #07150b;
+            --field-amber: #f5cf27;
+            --font-display: "Bricolage Grotesque", sans-serif;
+            --font-editorial: "Playfair Display", Georgia, serif;
+            --font-sans: "Be Vietnam Pro", sans-serif;
+            --font-mono: "JetBrains Mono", monospace;
+        }
+
+        *, *::before, *::after { box-sizing: border-box; }
+        html { background: var(--bg-basalt); color: var(--ink-light); scroll-behavior: smooth; }
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background:
+                radial-gradient(ellipse 65% 42% at 18% 0%, rgba(46, 230, 86, 0.09), transparent 70%),
+                radial-gradient(ellipse 55% 38% at 85% 12%, rgba(245, 207, 39, 0.08), transparent 70%),
+                var(--bg-basalt);
+            color: var(--ink-light);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .wrap {
+            width: 100%;
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Top Action Bar (matches cv.html flow) */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 40;
+            background: rgba(9, 13, 11, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .topbar-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 0;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-dark);
+            color: var(--ink-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .back-link:hover {
+            border-color: var(--signal-lime);
+            background: rgba(46, 230, 86, 0.12);
+        }
+
+        .lang-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid var(--border-dark);
+            color: var(--ink-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .lang-toggle .is-selected { color: var(--signal-lime); }
+
+        /* Hero Article Header */
+        .article-hero {
+            padding: 64px 0 44px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            background: rgba(245, 207, 39, 0.12);
+            border: 1px solid rgba(245, 207, 39, 0.32);
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--field-amber);
+            letter-spacing: 0.04em;
+        }
+
+        .article-title {
+            margin: 18px 0 16px;
+            font-family: var(--font-editorial);
+            font-size: clamp(2.1rem, 4.6vw, 3.6rem);
+            font-weight: 800;
+            line-height: 1.12;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #ffffff 0%, #f5e003 42%, #2ee656 82%, #ffffff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .article-lead {
+            margin: 0;
+            max-width: 780px;
+            font-size: 1.08rem;
+            color: var(--ink-secondary);
+        }
+
+        .article-lead strong { color: var(--ink-light); }
+
+        .meta-strip {
+            margin-top: 26px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .meta-pill {
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-dark);
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            color: var(--ink-light);
+        }
+
+        /* Section Blocks */
+        .block {
+            padding: 52px 0;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .block-title {
+            margin: 0 0 10px;
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .block-sub {
+            margin: 0 0 28px;
+            color: var(--ink-secondary);
+            max-width: 760px;
+        }
+
+        /* 3 Core Field Skills Cards */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .skill-card {
+            padding: 26px;
+            border-radius: 16px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dark);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .skill-num {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--signal-lime);
+        }
+
+        .skill-card h3 {
+            margin: 0;
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: #ffffff;
+        }
+
+        .skill-card p {
+            margin: 0;
+            font-size: 0.94rem;
+            color: var(--ink-secondary);
+        }
+
+        /* 4 Departments Grid */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .dept-card {
+            padding: 20px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-dark);
+        }
+
+        .dept-card h4 {
+            margin: 0 0 8px;
+            font-family: var(--font-display);
+            font-size: 1.05rem;
+            color: var(--field-amber);
+        }
+
+        .dept-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--ink-secondary);
+        }
+
+        /* Gallery */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .photo-card {
+            margin: 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: var(--bg-card);
+            border: 1px solid var(--border-dark);
+        }
+
+        .photo-card img {
+            display: block;
+            width: 100%;
+            aspect-ratio: 16 / 10;
+            object-fit: cover;
+        }
+
+        .photo-card figcaption {
+            padding: 12px 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--ink-light);
+        }
+
+        /* Footer CTA */
+        .article-footer {
+            padding: 44px 0 68px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-radius: 10px;
+            background: var(--signal-lime);
+            color: var(--signal-lime-ink);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        @media (max-width: 920px) {
+            .skills-grid { grid-template-columns: 1fr; }
+            .dept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (max-width: 600px) {
+            .dept-grid, .photo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="wrap topbar-inner">
+            <a href="index.html#about" class="back-link" data-k="back">← Quay lại Portfolio</a>
+            <button type="button" class="lang-toggle" id="presto-lang-btn" aria-label="Switch language VI / EN">
+                <span data-opt="vi" class="is-selected">VI</span>
+                <span>/</span>
+                <span data-opt="en">EN</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="article-hero">
+            <span class="eyebrow">PRESTO · VGU EVENT CLUB · TỪ 10/2024</span>
+            <h1 class="article-title" data-k="title">Hành trình thực chiến tại PRESTO — Câu lạc bộ Tổ chức Sự kiện VGU</h1>
+            <p class="article-lead" data-k-html="lead">
+                Bên cạnh lập trình và kỹ thuật phần mềm, quãng thời gian đồng hành cùng <strong>PRESTO</strong> tại Đại học Việt Đức (VGU) là môi trường thực tế giúp mình rèn luyện trọn bộ kỹ năng <strong>đàm phán, giao tiếp đối tác và xây dựng chiến lược vận hành sự kiện</strong> cho hàng trăm sinh viên.
+            </p>
+            <div class="meta-strip">
+                <span class="meta-pill">VGU Running Day 2024</span>
+                <span class="meta-pill">ÉCLAT Gala Night</span>
+                <span class="meta-pill" data-k="m3">Đàm phán tài trợ &amp; Booking MC</span>
+                <span class="meta-pill" data-k="m4">4 Ban: Pro · Log · Exter · PR</span>
+            </div>
+        </section>
+
+        <section class="block">
+            <h2 class="block-title" data-k="s1Title">Kỹ năng thực chiến tích lũy từ hiện trường</h2>
+            <p class="block-sub" data-k="s1Sub">Những bài học thực tế không nằm trên lý thuyết mà được rút ra trực tiếp từ áp lực tiến độ, ngân sách và vận hành sự kiện quy mô toàn trường.</p>
+
+            <div class="skills-grid">
+                <article class="skill-card">
+                    <span class="skill-num">01 / NEGOTIATION</span>
+                    <h3 data-k="c1Title">Đàm phán &amp; Xây dựng quan hệ đối tác</h3>
+                    <p data-k="c1Desc">Trực tiếp tiếp cận, trình bày gói quyền lợi tài trợ với doanh nghiệp/nhà đầu tư và thương lượng chi phí thuê MC, đơn vị cung cấp vật tư sao cho tối ưu ngân sách mà vẫn đảm bảo giá trị thương hiệu cho cả hai phía.</p>
+                </article>
+
+                <article class="skill-card">
+                    <span class="skill-num">02 / COMMUNICATION</span>
+                    <h3 data-k="c2Title">Giao tiếp đa bên &amp; Điều phối đội nhóm</h3>
+                    <p data-k="c2Desc">Làm cầu nối trao đổi xuyên suốt giữa nhà tài trợ, MC, đơn vị hậu cần và 4 ban chuyên môn nội bộ — giữ thông tin minh bạch, phản hồi nhanh và xử lý tình huống phát sinh ngay tại sân khấu.</p>
+                </article>
+
+                <article class="skill-card">
+                    <span class="skill-num">03 / STRATEGY</span>
+                    <h3 data-k="c3Title">Hoạch định chiến lược chạy sự kiện</h3>
+                    <p data-k="c3Desc">Tham gia lên ý tưởng chủ đề, thiết kế timeline kịch bản theo từng khung giờ, phân bổ nguồn lực hậu cần và chuẩn bị phương án dự phòng (Plan B) để chương trình diễn ra liền mạch từ mở màn đến bế mạc.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="block">
+            <h2 class="block-title" data-k="s2Title">Cơ cấu vận hành 4 ban chuyên môn tại PRESTO</h2>
+            <p class="block-sub" data-k="s2Sub">Mỗi sự kiện lớn như VGU Running Day 2024 hay đêm gala ÉCLAT đều là sự phối hợp nhịp nhàng giữa 4 mảnh ghép cốt lõi:</p>
+
+            <div class="dept-grid">
+                <div class="dept-card">
+                    <h4>Program (Pro)</h4>
+                    <p data-k="d1">Xây dựng chủ đề, viết kịch bản chi tiết, lên timeline chương trình và điều phối nhịp độ sân khấu.</p>
+                </div>
+                <div class="dept-card">
+                    <h4>Logistics (Log)</h4>
+                    <p data-k="d2">Khảo sát địa điểm, tìm nguồn vật tư, lắp đặt thiết bị sân khấu, backdrop và đảm bảo vận hành thông suốt tại hiện trường.</p>
+                </div>
+                <div class="dept-card">
+                    <h4>External Relation (Exter)</h4>
+                    <p data-k="d3">Phụ trách đối ngoại, đàm phán nhà tài trợ/đối tác đồng hành và tìm kiếm, làm việc, booking MC chuyên nghiệp.</p>
+                </div>
+                <div class="dept-card">
+                    <h4>Public Relation (PR)</h4>
+                    <p data-k="d4">Xây dựng chiến dịch truyền thông, thiết kế ấn phẩm nhận diện và lan tỏa thông điệp sự kiện đến cộng đồng sinh viên.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="block">
+            <h2 class="block-title" data-k="s3Title">Khoảnh khắc thực tế tại sự kiện</h2>
+            <p class="block-sub" data-k="s3Sub">Một vài hình ảnh ghi lại không khí tổ chức và đội ngũ PRESTO tại Đại học Việt Đức (VGU).</p>
+
+            <div class="photo-grid">
+                <figure class="photo-card">
+                    <img src="assets/presto-running-day.jpg" alt="PRESTO x VGU Running Day 2024">
+                    <figcaption>VGU Running Day 2024</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <img src="assets/presto-eclat.jpg" alt="PRESTO ÉCLAT Gala & Sponsors">
+                    <figcaption>ÉCLAT Gala &amp; Sponsors</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <img src="assets/presto-event-hall.jpg" alt="PRESTO VGU Event Hall">
+                    <figcaption>VGU Sports &amp; Event Hall</figcaption>
+                </figure>
+                <figure class="photo-card">
+                    <img src="assets/presto-teams.jpg" alt="4 Ban chuyên môn PRESTO">
+                    <figcaption data-k="cap4">4 Ban chuyên môn PRESTO</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <footer class="article-footer">
+            <a href="index.html#about" class="btn-primary" data-k="backBtn">← Quay lại trang chủ Portfolio</a>
+            <a href="cv.html" class="back-link" data-k="cvBtn">Xem CV chuẩn A4 ↗</a>
+        </footer>
+    </main>
+
+    <script>
+        (function () {
+            const DICT = {
+                vi: {
+                    back: "← Quay lại Portfolio",
+                    title: "Hành trình thực chiến tại PRESTO — Câu lạc bộ Tổ chức Sự kiện VGU",
+                    lead: "Bên cạnh lập trình và kỹ thuật phần mềm, quãng thời gian đồng hành cùng <strong>PRESTO</strong> tại Đại học Việt Đức (VGU) là môi trường thực tế giúp mình rèn luyện trọn bộ kỹ năng <strong>đàm phán, giao tiếp đối tác và xây dựng chiến lược vận hành sự kiện</strong> cho hàng trăm sinh viên.",
+                    m3: "Đàm phán tài trợ & Booking MC",
+                    m4: "4 Ban: Pro · Log · Exter · PR",
+                    s1Title: "Kỹ năng thực chiến tích lũy từ hiện trường",
+                    s1Sub: "Những bài học thực tế không nằm trên lý thuyết mà được rút ra trực tiếp từ áp lực tiến độ, ngân sách và vận hành sự kiện quy mô toàn trường.",
+                    c1Title: "Đàm phán & Xây dựng quan hệ đối tác",
+                    c1Desc: "Trực tiếp tiếp cận, trình bày gói quyền lợi tài trợ với doanh nghiệp/nhà đầu tư và thương lượng chi phí thuê MC, đơn vị cung cấp vật tư sao cho tối ưu ngân sách mà vẫn đảm bảo giá trị thương hiệu cho cả hai phía.",
+                    c2Title: "Giao tiếp đa bên & Điều phối đội nhóm",
+                    c2Desc: "Làm cầu nối trao đổi xuyên suốt giữa nhà tài trợ, MC, đơn vị hậu cần và 4 ban chuyên môn nội bộ — giữ thông tin minh bạch, phản hồi nhanh và xử lý tình huống phát sinh ngay tại sân khấu.",
+                    c3Title: "Hoạch định chiến lược chạy sự kiện",
+                    c3Desc: "Tham gia lên ý tưởng chủ đề, thiết kế timeline kịch bản theo từng khung giờ, phân bổ nguồn lực hậu cần và chuẩn bị phương án dự phòng (Plan B) để chương trình diễn ra liền mạch từ mở màn đến bế mạc.",
+                    s2Title: "Cơ cấu vận hành 4 ban chuyên môn tại PRESTO",
+                    s2Sub: "Mỗi sự kiện lớn như VGU Running Day 2024 hay đêm gala ÉCLAT đều là sự phối hợp nhịp nhàng giữa 4 mảnh ghép cốt lõi:",
+                    d1: "Xây dựng chủ đề, viết kịch bản chi tiết, lên timeline chương trình và điều phối nhịp độ sân khấu.",
+                    d2: "Khảo sát địa điểm, tìm nguồn vật tư, lắp đặt thiết bị sân khấu, backdrop và đảm bảo vận hành thông suốt tại hiện trường.",
+                    d3: "Phụ trách đối ngoại, đàm phán nhà tài trợ/đối tác đồng hành và tìm kiếm, làm việc, booking MC chuyên nghiệp.",
+                    d4: "Xây dựng chiến dịch truyền thông, thiết kế ấn phẩm nhận diện và lan tỏa thông điệp sự kiện đến cộng đồng sinh viên.",
+                    s3Title: "Khoảnh khắc thực tế tại sự kiện",
+                    s3Sub: "Một vài hình ảnh ghi lại không khí tổ chức và đội ngũ PRESTO tại Đại học Việt Đức (VGU).",
+                    cap4: "4 Ban chuyên môn PRESTO",
+                    backBtn: "← Quay lại trang chủ Portfolio",
+                    cvBtn: "Xem CV chuẩn A4 ↗",
+                },
+                en: {
+                    back: "← Back to Portfolio",
+                    title: "Hands-On Event Leadership at PRESTO — VGU Event Organizing Club",
+                    lead: "Alongside software engineering, my journey with <strong>PRESTO</strong> at Vietnamese-German University (VGU) gave me real-world experience in <strong>sponsor negotiation, partner communication, and strategic event execution</strong> for campus-wide audiences.",
+                    m3: "Sponsor Negotiation & MC Booking",
+                    m4: "4 Teams: Pro · Log · Exter · PR",
+                    s1Title: "Practical Field Skills Built On-Site",
+                    s1Sub: "Real lessons shaped under live timelines, budget constraints, and high-energy campus event operations.",
+                    c1Title: "Negotiation & Partner Building",
+                    c1Desc: "Pitched sponsorship tiers to businesses and partners, negotiated MC booking and vendor supply costs to stay on budget while delivering measurable brand visibility for both sides.",
+                    c2Title: "Multi-Stakeholder Communication",
+                    c2Desc: "Bridged communication across sponsors, MCs, logistics vendors, and 4 internal departments — keeping workflows transparent, responsive, and calm under live stage pressure.",
+                    c3Title: "Event Strategy & Execution",
+                    c3Desc: "Contributed to event concepts, minute-by-minute run-of-show timelines, on-site resource allocation, and contingency planning (Plan B) from opening curtain to closing.",
+                    s2Title: "How PRESTO Operates Across 4 Departments",
+                    s2Sub: "Flagship programs like VGU Running Day 2024 and the ÉCLAT Gala rely on seamless coordination across four core teams:",
+                    d1: "Designs event themes, writes detailed scripts, structures program timelines, and directs live stage flow.",
+                    d2: "Handles venue scouting, supply sourcing, stage equipment, backdrops, and smooth on-site execution.",
+                    d3: "Leads external partnerships, negotiates sponsors and investors, and scouts & books professional MCs.",
+                    d4: "Drives marketing campaigns, designs visual identity assets, and builds buzz across the student community.",
+                    s3Title: "Moments From Live Events",
+                    s3Sub: "Highlights from flagship student events organized with the PRESTO team at VGU.",
+                    cap4: "PRESTO's 4 Core Departments",
+                    backBtn: "← Back to Portfolio Home",
+                    cvBtn: "Open Printable A4 CV ↗",
+                },
+            };
+
+            let lang = localStorage.getItem("portfolio_lang") === "en" ? "en" : "vi";
+            const btn = document.getElementById("presto-lang-btn");
+
+            function applyLang(next) {
+                lang = next === "en" ? "en" : "vi";
+                localStorage.setItem("portfolio_lang", lang);
+                document.documentElement.lang = lang;
+                const d = DICT[lang];
+                document.querySelectorAll("[data-k]").forEach((el) => {
+                    const v = d[el.dataset.k];
+                    if (v) el.textContent = v;
+                });
+                document.querySelectorAll("[data-k-html]").forEach((el) => {
+                    const v = d[el.dataset.kHtml];
+                    if (v) el.innerHTML = v;
+                });
+                if (btn) {
+                    btn.querySelectorAll("[data-opt]").forEach((s) => {
+                        s.classList.toggle("is-selected", s.dataset.opt === lang);
+                    });
+                }
+            }
+
+            if (btn) {
+                btn.addEventListener("click", () => applyLang(lang === "vi" ? "en" : "vi"));
+            }
+            applyLang(lang);
+        })();
+    </script>
+</body>
+</html>

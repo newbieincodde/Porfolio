@@ -3,174 +3,329 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV — Phạm Ngọc Nhân (A4 Printable)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:wght@700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>CV — Phạm Ngọc Nhân (A4 Bilingual VI / EN)</title>
     <link rel="stylesheet" href="css/cv.css">
 </head>
 <body>
+    <!-- TOP FLOATING TOOLBAR (HIDDEN WHEN PRINTING / SAVING PDF) -->
     <div class="cv-toolbar no-print">
-        <a href="index.html" class="toolbar-btn back" data-i18n-html="cv.back">
-            <i class="fas fa-arrow-left"></i> Quay lại Portfolio
-        </a>
+        <a href="index.html" class="toolbar-btn back" data-cv="back">← Quay lại Portfolio</a>
         <div class="toolbar-actions">
-            <button type="button" class="toolbar-btn ghost lang-cv-btn" id="cv-lang-switch" data-lang-toggle aria-label="Switch language VI / EN">
-                <i class="fas fa-globe"></i>
-                <span data-lang-opt="vi" class="is-selected">VI</span>
-                <span class="lang-sep">/</span>
-                <span data-lang-opt="en">EN</span>
-            </button>
-            <a href="https://github.com/newbieincodde" target="_blank" rel="noopener noreferrer" class="toolbar-btn ghost">
-                <i class="fab fa-github"></i> GitHub
-            </a>
-            <button type="button" class="toolbar-btn primary" onclick="window.print()" data-i18n-html="cv.print">
-                <i class="fas fa-print"></i> In / Lưu CV dạng PDF
-            </button>
+            <div class="lang-segmented" role="group" aria-label="Chọn ngôn ngữ CV">
+                <button type="button" class="lang-seg-btn is-active" data-set-lang="vi">Tiếng Việt (VI)</button>
+                <button type="button" class="lang-seg-btn" data-set-lang="en">English (EN)</button>
+            </div>
+            <button type="button" class="toolbar-btn primary" onclick="window.print()" data-cv="print">In / Lưu PDF (A4)</button>
         </div>
     </div>
 
-    <main class="cv-sheet">
+    <!-- CLASSIC ATS-FRIENDLY SINGLE-PAGE A4 CV SHEET -->
+    <main class="cv-page" id="cv-sheet">
         <!-- HEADER -->
         <header class="cv-header">
-            <div class="cv-identity">
-                <h1>PHẠM NGỌC NHÂN</h1>
-                <span class="cv-role-tag" data-i18n="cv.roleTag">Software Engineering Student • Web Developer</span>
-                <p class="cv-tagline" data-i18n="cv.tagline">
-                    Sinh viên Kỹ thuật Phần mềm tại Đại học Lạc Hồng (LHU), từng theo học ngành Khoa học máy tính (CSE) tại Đại học Việt Đức (VGU). Đam mê phát triển ứng dụng web tương tác, đồ họa 3D trình duyệt và tối ưu trải nghiệm người dùng.
-                </p>
-                <div class="cv-meta-row">
-                    <span data-i18n-html="cv.loc"><i class="fas fa-map-marker-alt"></i> Biên Hòa, Đồng Nai, Việt Nam</span>
-                    <span><i class="fab fa-github"></i> <a href="https://github.com/newbieincodde" target="_blank" rel="noopener noreferrer">github.com/newbieincodde</a></span>
-                    <span><i class="fas fa-language"></i> IELTS Academic 5.5 (CEFR B2)</span>
-                </div>
-            </div>
-            <div class="cv-avatar">
-                <img src="assets/cv-avatar.jpg" alt="Phạm Ngọc Nhân">
-            </div>
+            <h1 data-cv="name">PHẠM NGỌC NHÂN</h1>
+            <p class="cv-contact-line">
+                <a href="mailto:nhann11892@gmail.com">nhann11892@gmail.com</a>
+                <span class="sep">|</span>
+                <a href="tel:0976498668">0976498668</a>
+                <span class="sep">|</span>
+                <a href="https://github.com/newbieincodde" target="_blank" rel="noopener noreferrer">github.com/newbieincodde</a>
+            </p>
+            <p class="cv-location-line" data-cv="location">Trảng Dài, Đồng Nai, Việt Nam</p>
         </header>
 
-        <div class="cv-columns">
-            <!-- LEFT COLUMN -->
-            <div class="cv-col-main">
-                <section class="cv-section">
-                    <h2 data-i18n-html="cv.secProjects"><i class="fas fa-laptop-code"></i> Dự án tiêu biểu</h2>
+        <hr class="cv-header-rule">
 
-                    <article class="cv-item">
-                        <div class="cv-item-head">
-                            <h3>ÉTHÉRÉ Atelier — 3D Digital Museum</h3>
-                            <span class="cv-stack">Three.js • WebGL • GSAP • Lenis</span>
-                        </div>
-                        <ul>
-                            <li data-i18n="cv.p1.li1">Xây dựng bảo tàng nghệ thuật số 3D gồm 4 không gian triển lãm với 50 tác phẩm bằng Native ES Modules.</li>
-                            <li data-i18n-html="cv.p1.li2">Triển khai hiệu ứng tách sợi 3D (<em>26-Ribbon Unwoven Loom Engine</em>) và chiếu sáng xiên <em>3D Raking Light</em>, hỗ trợ Light/Dark và đa ngôn ngữ (VI/FR/EN).</li>
-                            <li>Live: <a href="https://newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E/" target="_blank" rel="noopener noreferrer">newbieincodde.github.io/LA-PROGRAMMATION-DU-MUS-E</a></li>
-                        </ul>
-                    </article>
+        <!-- SUMMARY / ABOUT -->
+        <section class="cv-summary">
+            <p data-cv="summary">
+                Tốt nghiệp Trường THCS Lê Hồng Phong, đã hoàn thành 1 năm học ngành Khoa học máy tính (CSE) theo giáo trình quốc tế tại Đại học Việt Đức (VGU), và hiện đang theo học ngành Công nghệ Thông tin / Kỹ thuật Phần mềm tại Đại học Lạc Hồng (LHU). Đam mê lập trình web tương tác (HTML5, CSS3, JavaScript ES6+, Three.js/WebGL), xây dựng giao diện trực quan và tối ưu trải nghiệm người dùng. Bên cạnh nền tảng kỹ thuật và quy trình làm việc nhóm chuẩn Git, mình còn tích lũy kỹ năng thực chiến về đàm phán đối tác, giao tiếp đa bên và hoạch định chiến lược sự kiện thông qua câu lạc bộ PRESTO tại VGU.
+            </p>
+        </section>
 
-                    <article class="cv-item">
-                        <div class="cv-item-head">
-                            <h3>Aetheria AI | Tech Launchpad</h3>
-                            <span class="cv-stack">HTML5 • CSS Grid/Flexbox • SVG Sprite • AOS</span>
-                        </div>
-                        <ul>
-                            <li data-i18n="cv.p2.li1">Thiết kế landing page nền tảng AI tác tử tự hành theo phong cách Dark Neon, hỗ trợ kéo-thả lắp ráp stack AI và so sánh 3 gói dịch vụ.</li>
-                            <li data-i18n="cv.p2.li2">Tối ưu icon bằng SVG Sprite và bố cục responsive đa thiết bị không phụ thuộc framework nặng.</li>
-                            <li>Live: <a href="https://newbieincodde.github.io/Tech-Launchpad/" target="_blank" rel="noopener noreferrer">newbieincodde.github.io/Tech-Launchpad</a></li>
-                        </ul>
-                    </article>
+        <!-- EDUCATION -->
+        <section class="cv-section">
+            <h2 data-cv="secEdu">HỌC VẤN</h2>
 
-                    <article class="cv-item">
-                        <div class="cv-item-head">
-                            <h3>MedCare CRM — Healthcare CRM SaaS</h3>
-                            <span class="cv-stack">HTML5 • CSS3 Transition • JS ES6+ • Chart.js</span>
-                        </div>
-                        <ul>
-                            <li data-i18n="cv.p3.li1">Phát triển hệ thống CRM phòng khám gồm 3 phân vùng (Landing Page, Auth 3 vai trò, Dashboard 8 phân hệ) hoạt động với LocalStorage.</li>
-                            <li data-i18n="cv.p3.li2">Xây dựng Form HTML5 validation chuẩn, 3 hiệu ứng CSS3 Transition mượt mà cho khảo sát CSAT, thuật toán phân hạng bệnh nhân Đồng – Bạc – Vàng và xuất CSV.</li>
-                            <li>Live: <a href="https://newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-/" target="_blank" rel="noopener noreferrer">newbieincodde.github.io/Qu-n-l-Quan-h-Kh-ch-h-ng-CRM-</a></li>
-                        </ul>
-                    </article>
-                </section>
-
-                <section class="cv-section">
-                    <h2 data-i18n-html="cv.secExp"><i class="fas fa-briefcase"></i> Kinh nghiệm &amp; Hoạt động ngoại khóa</h2>
-
-                    <article class="cv-item">
-                        <div class="cv-item-head">
-                            <h3>PRESTO — VGU PR &amp; Event Team</h3>
-                            <span class="cv-stack" data-i18n="cv.prestoUni">Đại học Việt Đức (VGU)</span>
-                        </div>
-                        <ul>
-                            <li data-i18n-html="cv.presto1"><strong>Lên ý tưởng &amp; Kịch bản (Program):</strong> Tham gia brainstorm concept, xây dựng nội dung và điều phối các sự kiện quy mô lớn như <em>VGU Running Day 2024</em>, đêm gala <em>ÉCLAT</em>.</li>
-                            <li data-i18n-html="cv.presto2"><strong>Hậu cần &amp; Vật tư (Logistics):</strong> Khảo sát, tìm kiếm vật tư, chuẩn bị thiết bị sân khấu và hỗ trợ vận hành thực tế tại hiện trường.</li>
-                            <li data-i18n-html="cv.presto3"><strong>Đối ngoại, Tài trợ &amp; Nhân sự (External Relation):</strong> Tham gia kết nối các nhà tài trợ/đầu tư cũng như tìm kiếm, làm việc và thuê MC cho sự kiện.</li>
-                        </ul>
-                    </article>
-
-                    <article class="cv-item">
-                        <div class="cv-item-head">
-                            <h3 data-i18n="cv.gitTitle">Quản lý Dự án Nhóm Web Design</h3>
-                            <span class="cv-stack">Git &amp; GitHub Workflow</span>
-                        </div>
-                        <ul>
-                            <li data-i18n="cv.gitLi">Thiết lập kho lưu trữ GitHub cho nhóm, quản lý nhánh (branch), duyệt Pull Request và hợp nhất mã nguồn sạch.</li>
-                        </ul>
-                    </article>
-                </section>
+            <div class="cv-entry">
+                <div class="cv-entry-row">
+                    <strong data-cv="edu1.org">Đại học Lạc Hồng (LHU)</strong>
+                    <strong class="cv-right" data-cv="edu1.loc">Biên Hòa, Đồng Nai</strong>
+                </div>
+                <div class="cv-entry-row cv-entry-sub">
+                    <em data-cv="edu1.major">Công nghệ Thông tin / Kỹ thuật Phần mềm</em>
+                    <span class="cv-right" data-cv="edu1.date">08/2026 – Hiện tại</span>
+                </div>
+                <p class="cv-desc" data-cv="edu1.desc">
+                    Tập trung phát triển ứng dụng Web thực chiến, kiến trúc phần mềm, cơ sở dữ liệu quan hệ (SQL Server / T-SQL) và triển khai sản phẩm thực tế.
+                </p>
             </div>
 
-            <!-- RIGHT SIDEBAR -->
-            <aside class="cv-col-side">
-                <section class="cv-section">
-                    <h2 data-i18n-html="cv.secEdu"><i class="fas fa-graduation-cap"></i> Học vấn</h2>
-                    <div class="cv-edu-block">
-                        <strong data-i18n="cv.eduLhuName">Đại học Lạc Hồng (LHU)</strong>
-                        <p data-i18n="cv.eduLhuDesc">Ngành Công nghệ Thông tin / Kỹ thuật Phần mềm (10/08/2026 – Hiện tại)</p>
-                    </div>
-                    <div class="cv-edu-block">
-                        <strong data-i18n="cv.eduVguName">Đại học Việt Đức (VGU)</strong>
-                        <p data-i18n-html="cv.eduVguDesc">Từng theo học ngành <strong>CSE</strong> (Khoa học máy tính) • Từ 13/10/2024</p>
-                    </div>
-                </section>
+            <div class="cv-entry">
+                <div class="cv-entry-row">
+                    <strong data-cv="edu2.org">Đại học Việt Đức (VGU)</strong>
+                    <strong class="cv-right" data-cv="edu2.loc">Bình Dương, Việt Nam</strong>
+                </div>
+                <div class="cv-entry-row cv-entry-sub">
+                    <em data-cv="edu2.major">Khoa học máy tính (CSE)</em>
+                    <span class="cv-right" data-cv="edu2.date">10/2024 – 2025 (1 năm)</span>
+                </div>
+                <p class="cv-desc" data-cv="edu2.desc">
+                    Theo học 1 năm chương trình giảng dạy bằng tiếng Anh chuẩn quốc tế, rèn luyện tư duy thuật toán nền tảng, cấu trúc dữ liệu và đọc hiểu tài liệu kỹ thuật chuyên ngành.
+                </p>
+            </div>
 
-                <section class="cv-section">
-                    <h2 data-i18n-html="cv.secSkills"><i class="fas fa-code"></i> Kỹ năng chuyên môn</h2>
-                    <div class="cv-skill-group">
-                        <strong data-i18n-html="cv.skFeLabel">Frontend &amp; Đồ họa Web</strong>
-                        <p>HTML5 Semantic, CSS3 (Grid, Flexbox, Transition), JavaScript (ES6+), Three.js / WebGL, GSAP</p>
-                    </div>
-                    <div class="cv-skill-group">
-                        <strong data-i18n-html="cv.skDbLabel">Lập trình &amp; CSDL</strong>
-                        <p data-i18n-html="cv.skDbVal">Python 3, Cấu trúc dữ liệu &amp; Giải thuật, SQL Server (T-SQL, Views, Triggers), VLAN &amp; Routing</p>
-                    </div>
-                    <div class="cv-skill-group">
-                        <strong data-i18n="cv.skToolsLabel">Công cụ</strong>
-                        <p>VS Code, Git &amp; GitHub, SSMS, Cisco Packet Tracer, PlatformIO (ESP32), Obsidian</p>
-                    </div>
-                </section>
+            <div class="cv-entry">
+                <div class="cv-entry-row">
+                    <strong data-cv="edu3.org">Trường THCS Lê Hồng Phong</strong>
+                    <strong class="cv-right" data-cv="edu3.loc">Đồng Nai, Việt Nam</strong>
+                </div>
+                <div class="cv-entry-row cv-entry-sub">
+                    <em data-cv="edu3.major">Tốt nghiệp Trung học Cơ sở</em>
+                    <span class="cv-right" data-cv="edu3.date">Đã tốt nghiệp</span>
+                </div>
+            </div>
+        </section>
 
-                <section class="cv-section">
-                    <h2 data-i18n-html="cv.secCert"><i class="fas fa-award"></i> Chứng chỉ</h2>
-                    <ul class="cv-cert-list">
-                        <li data-i18n-html="cv.certIelts"><strong>IELTS Academic 5.5 (CEFR B2)</strong> — Listening 6.5 (08/2026)</li>
-                        <li data-i18n-html="cv.certCisco"><strong>Cisco Networking Academy</strong> — Mạng máy tính cơ bản</li>
+        <!-- PROJECTS -->
+        <section class="cv-section">
+            <h2 data-cv="secProj">DỰ ÁN TIÊU BIỂU</h2>
+
+            <div class="cv-entry">
+                <div class="cv-entry-row">
+                    <strong>ÉTHÉRÉ Atelier — 3D Digital Museum</strong>
+                    <strong class="cv-right">Three.js, WebGL, GSAP, ES Modules</strong>
+                </div>
+                <p class="cv-desc" data-cv="p1.desc">
+                    Xây dựng bảo tàng nghệ thuật số 3D chạy trực tiếp trên trình duyệt gồm 4 không gian triển lãm với 50 kiệt tác, tích hợp hiệu ứng tách sợi 3D (26-Ribbon Unwoven Loom), chiếu sáng xiên (3D Raking Light), chuyển đổi Sáng/Tối và đa ngôn ngữ VI/FR/EN.
+                </p>
+            </div>
+
+            <div class="cv-entry">
+                <div class="cv-entry-row">
+                    <strong>Aetheria AI | Tech Launchpad</strong>
+                    <strong class="cv-right">HTML5, CSS Grid &amp; Flexbox, SVG Sprite</strong>
+                </div>
+                <p class="cv-desc" data-cv="p2.desc">
+                    Thiết kế và triển khai landing page cho nền tảng AI tác tử tự hành với khu vực kéo-thả lắp ráp stack AI tương tác, bảng so sánh 3 gói dịch vụ và tối ưu toàn bộ biểu tượng bằng một SVG Sprite duy nhất.
+                </p>
+            </div>
+
+            <div class="cv-entry">
+                <div class="cv-entry-row">
+                    <strong>MedCare CRM — Healthcare SaaS</strong>
+                    <strong class="cv-right">HTML5, Pure CSS3, JS ES6+, Chart.js</strong>
+                </div>
+                <p class="cv-desc" data-cv="p3.desc">
+                    Phát triển ứng dụng CRM phòng khám đa chuyên khoa gồm 3 phân vùng (Landing Page, Auth 3 vai trò, Dashboard 8 phân hệ) hoạt động độc lập với LocalStorage, biểu đồ doanh thu/CLV bằng Chart.js, phân hạng Đồng – Bạc – Vàng và xuất CSV.
+                </p>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE & ACTIVITIES -->
+        <section class="cv-section">
+            <h2 data-cv="secExp">KINH NGHIỆM &amp; HOẠT ĐỘNG</h2>
+
+            <div class="cv-entry">
+                <div class="cv-entry-row">
+                    <strong data-cv="exp1.title">Quản lý Dự án Nhóm Web Design</strong>
+                    <strong class="cv-right">Git, GitHub Workflow</strong>
+                </div>
+                <p class="cv-desc" data-cv="exp1.desc">
+                    Điều phối mã nguồn cho nhóm phát triển web trên GitHub, thiết lập quy trình phân nhánh (feature branching), duyệt Pull Request và kiểm soát hợp nhất mã nguồn sạch.
+                </p>
+            </div>
+
+            <div class="cv-entry">
+                <div class="cv-entry-row">
+                    <strong data-cv="exp2.title">PRESTO — Câu lạc bộ Tổ chức Sự kiện (VGU)</strong>
+                    <strong class="cv-right" data-cv="exp2.loc">Bình Dương, Việt Nam</strong>
+                </div>
+                <div class="cv-entry-row cv-entry-sub">
+                    <em data-cv="exp2.role">Thành viên · Program (Pro), Logistics (Log), External Relation (Exter), PR</em>
+                    <span class="cv-right" data-cv="exp2.date">Từ 10/2024</span>
+                </div>
+                <p class="cv-desc" data-cv="exp2.desc">
+                    Tham gia lên kế hoạch và vận hành trực tiếp các sự kiện lớn tại VGU (VGU Running Day 2024, đêm gala ÉCLAT). Rèn luyện kỹ năng thực chiến về đàm phán nhà tài trợ, giao tiếp đối tác, booking MC chuyên nghiệp và hoạch định chiến lược chạy sự kiện.
+                </p>
+            </div>
+        </section>
+
+        <!-- CERTIFICATION -->
+        <section class="cv-section">
+            <h2 data-cv="secCert">CHỨNG CHỈ</h2>
+            <ul class="cv-bullets">
+                <li data-cv="cert1"><strong>IELTS Academic 5.5 (CEFR B2 · Listening 6.5)</strong> — Chứng chỉ tiếng Anh học thuật quốc tế (IDP / British Council / Cambridge).</li>
+                <li data-cv="cert2"><strong>Principles of Programming Languages (12 Hours)</strong> — Đại học Lạc Hồng (LHU) hợp tác phát triển cùng Arizona State University (ASU), 12/2026.</li>
+                <li data-cv="cert3"><strong>Machine Translation in Language Learning and Teaching (12 Hours, MCHTRAN_1)</strong> — OpenLearn / The Open University, 12/2026.</li>
+            </ul>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="cv-section cv-section-last">
+            <h2 data-cv="secSkills">KỸ NĂNG</h2>
+            <div class="cv-skills-grid">
+                <div>
+                    <strong class="cv-skill-sub" data-cv="hardTitle">Kỹ năng chuyên môn (Hard Skills)</strong>
+                    <ul class="cv-bullets">
+                        <li>HTML5, CSS3 (Grid, Flexbox), JavaScript (ES6+)</li>
+                        <li>Three.js / WebGL, Interactive UI &amp; Responsive Design</li>
+                        <li>Python 3, SQL Server (T-SQL), Data Structures</li>
+                        <li>Git &amp; GitHub Workflow, Cisco Networking basics</li>
                     </ul>
-                </section>
-
-                <section class="cv-section">
-                    <h2 data-i18n-html="cv.secSoft"><i class="fas fa-users"></i> Kỹ năng mềm</h2>
-                    <ul class="cv-cert-list">
-                        <li data-i18n-html="cv.soft1">Lên ý tưởng &amp; Tổ chức sự kiện</li>
-                        <li data-i18n-html="cv.soft2">Tìm kiếm vật tư &amp; Đàm phán đối tác/MC</li>
-                        <li data-i18n="cv.soft3">Làm việc nhóm qua Git Workflow</li>
-                        <li data-i18n="cv.soft4">Đọc hiểu tài liệu kỹ thuật tiếng Anh</li>
+                </div>
+                <div>
+                    <strong class="cv-skill-sub" data-cv="softTitle">Kỹ năng mềm (Soft Skills)</strong>
+                    <ul class="cv-bullets">
+                        <li data-cv="soft1">Đàm phán &amp; Xây dựng quan hệ đối tác (PRESTO)</li>
+                        <li data-cv="soft2">Giao tiếp đa bên &amp; Làm việc nhóm hiệu quả</li>
+                        <li data-cv="soft3">Hoạch định chiến lược &amp; Quản lý thời gian</li>
+                        <li data-cv="soft4">Tư duy giải quyết vấn đề &amp; Đọc tài liệu tiếng Anh (IELTS B2)</li>
                     </ul>
-                </section>
-            </aside>
-        </div>
+                </div>
+            </div>
+        </section>
     </main>
-    <script src="js/i18n.js"></script>
+
+    <script>
+        (function () {
+            const STORAGE_KEY = "portfolio_lang";
+            const dict = {
+                vi: {
+                    pageTitle: "CV — Phạm Ngọc Nhân (Tiếng Việt)",
+                    back: "← Quay lại Portfolio",
+                    print: "In / Lưu PDF (A4)",
+                    name: "PHẠM NGỌC NHÂN",
+                    location: "Trảng Dài, Đồng Nai, Việt Nam",
+                    summary: "Tốt nghiệp Trường THCS Lê Hồng Phong, đã hoàn thành 1 năm học ngành Khoa học máy tính (CSE) theo giáo trình quốc tế tại Đại học Việt Đức (VGU), và hiện đang theo học ngành Công nghệ Thông tin / Kỹ thuật Phần mềm tại Đại học Lạc Hồng (LHU). Đam mê lập trình web tương tác (HTML5, CSS3, JavaScript ES6+, Three.js/WebGL), xây dựng giao diện trực quan và tối ưu trải nghiệm người dùng. Bên cạnh nền tảng kỹ thuật và quy trình làm việc nhóm chuẩn Git, mình còn tích lũy kỹ năng thực chiến về đàm phán đối tác, giao tiếp đa bên và hoạch định chiến lược sự kiện thông qua câu lạc bộ PRESTO tại VGU.",
+                    secEdu: "HỌC VẤN",
+                    "edu1.org": "Đại học Lạc Hồng (LHU)",
+                    "edu1.loc": "Biên Hòa, Đồng Nai",
+                    "edu1.major": "Công nghệ Thông tin / Kỹ thuật Phần mềm",
+                    "edu1.date": "08/2026 – Hiện tại",
+                    "edu1.desc": "Tập trung phát triển ứng dụng Web thực chiến, kiến trúc phần mềm, cơ sở dữ liệu quan hệ (SQL Server / T-SQL) và triển khai sản phẩm thực tế.",
+                    "edu2.org": "Đại học Việt Đức (VGU)",
+                    "edu2.loc": "Bình Dương, Việt Nam",
+                    "edu2.major": "Khoa học máy tính (CSE)",
+                    "edu2.date": "10/2024 – 2025 (1 năm)",
+                    "edu2.desc": "Theo học 1 năm chương trình giảng dạy bằng tiếng Anh chuẩn quốc tế, rèn luyện tư duy thuật toán nền tảng, cấu trúc dữ liệu và đọc hiểu tài liệu kỹ thuật chuyên ngành.",
+                    "edu3.org": "Trường THCS Lê Hồng Phong",
+                    "edu3.loc": "Đồng Nai, Việt Nam",
+                    "edu3.major": "Tốt nghiệp Trung học Cơ sở",
+                    "edu3.date": "Đã tốt nghiệp",
+                    secProj: "DỰ ÁN TIÊU BIỂU",
+                    "p1.desc": "Xây dựng bảo tàng nghệ thuật số 3D chạy trực tiếp trên trình duyệt gồm 4 không gian triển lãm với 50 kiệt tác, tích hợp hiệu ứng tách sợi 3D (26-Ribbon Unwoven Loom), chiếu sáng xiên (3D Raking Light), chuyển đổi Sáng/Tối và đa ngôn ngữ VI/FR/EN.",
+                    "p2.desc": "Thiết kế và triển khai landing page cho nền tảng AI tác tử tự hành với khu vực kéo-thả lắp ráp stack AI tương tác, bảng so sánh 3 gói dịch vụ và tối ưu toàn bộ biểu tượng bằng một SVG Sprite duy nhất.",
+                    "p3.desc": "Phát triển ứng dụng CRM phòng khám đa chuyên khoa gồm 3 phân vùng (Landing Page, Auth 3 vai trò, Dashboard 8 phân hệ) hoạt động độc lập với LocalStorage, biểu đồ doanh thu/CLV bằng Chart.js, phân hạng Đồng – Bạc – Vàng và xuất CSV.",
+                    secExp: "KINH NGHIỆM & HOẠT ĐỘNG",
+                    "exp1.title": "Quản lý Dự án Nhóm Web Design",
+                    "exp1.desc": "Điều phối mã nguồn cho nhóm phát triển web trên GitHub, thiết lập quy trình phân nhánh (feature branching), duyệt Pull Request và kiểm soát hợp nhất mã nguồn sạch.",
+                    "exp2.title": "PRESTO — Câu lạc bộ Tổ chức Sự kiện (VGU)",
+                    "exp2.loc": "Bình Dương, Việt Nam",
+                    "exp2.role": "Thành viên · Program (Pro), Logistics (Log), External Relation (Exter), PR",
+                    "exp2.date": "Từ 10/2024",
+                    "exp2.desc": "Tham gia lên kế hoạch và vận hành trực tiếp các sự kiện lớn tại VGU (VGU Running Day 2024, đêm gala ÉCLAT). Rèn luyện kỹ năng thực chiến về đàm phán nhà tài trợ, giao tiếp đối tác, booking MC chuyên nghiệp và hoạch định chiến lược chạy sự kiện.",
+                    secCert: "CHỨNG CHỈ",
+                    cert1: "<strong>IELTS Academic 5.5 (CEFR B2 · Listening 6.5)</strong> — Chứng chỉ tiếng Anh học thuật quốc tế (IDP / British Council / Cambridge).",
+                    cert2: "<strong>Principles of Programming Languages (12 Hours)</strong> — Đại học Lạc Hồng (LHU) hợp tác phát triển cùng Arizona State University (ASU), 12/2026.",
+                    cert3: "<strong>Machine Translation in Language Learning and Teaching (12 Hours, MCHTRAN_1)</strong> — OpenLearn / The Open University, 12/2026.",
+                    secSkills: "KỸ NĂNG",
+                    hardTitle: "Kỹ năng chuyên môn (Hard Skills)",
+                    softTitle: "Kỹ năng mềm (Soft Skills)",
+                    soft1: "Đàm phán & Xây dựng quan hệ đối tác (PRESTO)",
+                    soft2: "Giao tiếp đa bên & Làm việc nhóm hiệu quả",
+                    soft3: "Hoạch định chiến lược & Quản lý thời gian",
+                    soft4: "Tư duy giải quyết vấn đề & Đọc tài liệu tiếng Anh (IELTS B2)"
+                },
+                en: {
+                    pageTitle: "CV — Pham Ngoc Nhan (English)",
+                    back: "← Back to Portfolio",
+                    print: "Print / Save PDF (A4)",
+                    name: "PHAM NGOC NHAN",
+                    location: "Trang Dai, Dong Nai, Vietnam",
+                    summary: "A graduate of Le Hong Phong Secondary School who completed one year studying Computer Science (CSE) under an international English curriculum at Vietnamese-German University (VGU), and is currently pursuing Information Technology / Software Engineering at Lac Hong University (LHU). Passionate about interactive web development (HTML5, CSS3, JavaScript ES6+, Three.js/WebGL), clean UI architecture, and real-world software engineering. Alongside collaborative Git workflows, I gained hands-on field experience in partner negotiation, multi-stakeholder communication, and event execution strategy through the PRESTO event club at VGU.",
+                    secEdu: "EDUCATION",
+                    "edu1.org": "Lac Hong University (LHU)",
+                    "edu1.loc": "Bien Hoa, Dong Nai",
+                    "edu1.major": "Information Technology / Software Engineering",
+                    "edu1.date": "Aug 2026 – Present",
+                    "edu1.desc": "Focused on practical web application engineering, software architecture, relational databases (SQL Server / T-SQL), and live product deployment.",
+                    "edu2.org": "Vietnamese-German University (VGU)",
+                    "edu2.loc": "Binh Duong, Vietnam",
+                    "edu2.major": "Computer Science (CSE)",
+                    "edu2.date": "Oct 2024 – 2025 (1 year)",
+                    "edu2.desc": "Completed one year of international English-taught coursework, strengthening core algorithmic thinking, data structures, and technical English fluency.",
+                    "edu3.org": "Le Hong Phong Secondary School",
+                    "edu3.loc": "Dong Nai, Vietnam",
+                    "edu3.major": "Secondary School Graduate",
+                    "edu3.date": "Graduated",
+                    secProj: "PROJECTS",
+                    "p1.desc": "Engineered a browser-native 3D digital art museum spanning 4 gallery spaces and 50 artworks, featuring a 26-Ribbon Unwoven Loom engine, 3D Raking Light, Light/Dark themes, and VI/FR/EN localization.",
+                    "p2.desc": "Designed and deployed an autonomous AI agent platform launchpad featuring an interactive drag-and-drop AI stack configurator, 3-tier plan comparison, and a consolidated SVG Sprite icon system.",
+                    "p3.desc": "Built a standalone multi-specialty clinic CRM across 3 zones (Landing Page, 3-role Auth, 8-module Dashboard) backed by LocalStorage, Chart.js revenue/CLV analytics, Bronze–Silver–Gold tiering, and CSV export.",
+                    secExp: "EXPERIENCE & ACTIVITIES",
+                    "exp1.title": "Web Design Team Project Coordinator",
+                    "exp1.desc": "Managed team GitHub repositories, established feature-branching workflows, reviewed Pull Requests, and maintained clean code integration.",
+                    "exp2.title": "PRESTO — Student Event-Organizing Club (VGU)",
+                    "exp2.loc": "Binh Duong, Vietnam",
+                    "exp2.role": "Active Member · Program (Pro), Logistics (Log), External Relation (Exter), PR",
+                    "exp2.date": "From Oct 2024",
+                    "exp2.desc": "Planned and executed flagship campus events at VGU (VGU Running Day 2024, ÉCLAT Gala Night), developing practical skills in sponsor negotiation, partner communication, professional MC booking, and event execution strategy.",
+                    secCert: "CERTIFICATION",
+                    cert1: "<strong>IELTS Academic 5.5 (CEFR B2 · Listening 6.5)</strong> — International English Language Testing System (IDP / British Council / Cambridge).",
+                    cert2: "<strong>Principles of Programming Languages (12 Hours)</strong> — Lac Hong University (LHU) in collaboration with Arizona State University (ASU), Dec 2026.",
+                    cert3: "<strong>Machine Translation in Language Learning and Teaching (12 Hours, MCHTRAN_1)</strong> — OpenLearn / The Open University, Dec 2026.",
+                    secSkills: "SKILLS",
+                    hardTitle: "Hard Skills",
+                    softTitle: "Soft Skills",
+                    soft1: "Partner Negotiation & Sponsor Outreach (PRESTO)",
+                    soft2: "Multi-Stakeholder Communication & Teamwork",
+                    soft3: "Event Execution Strategy & Time Management",
+                    soft4: "Problem Solving & Technical English (IELTS B2)"
+                }
+            };
+
+            const htmlKeys = new Set(["cert1", "cert2", "cert3"]);
+
+            function applyLang(lang) {
+                const safe = lang === "en" ? "en" : "vi";
+                const pack = dict[safe];
+                document.documentElement.lang = safe;
+                document.title = pack.pageTitle;
+
+                document.querySelectorAll("[data-cv]").forEach((el) => {
+                    const key = el.getAttribute("data-cv");
+                    if (pack[key] === undefined) return;
+                    if (htmlKeys.has(key)) {
+                        el.innerHTML = pack[key];
+                    } else {
+                        el.textContent = pack[key];
+                    }
+                });
+
+                document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+                    btn.classList.toggle("is-active", btn.getAttribute("data-set-lang") === safe);
+                });
+
+                try {
+                    localStorage.setItem(STORAGE_KEY, safe);
+                } catch (e) {}
+            }
+
+            let initial = "vi";
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved === "en" || saved === "vi") initial = saved;
+            } catch (e) {}
+
+            document.querySelectorAll("[data-set-lang]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    applyLang(btn.getAttribute("data-set-lang"));
+                });
+            });
+
+            applyLang(initial);
+        })();
+    </script>
 </body>
 </html>

@@ -32,7 +32,7 @@
             "sec2.title": "Giới thiệu, Học vấn <span class=\"amp\">&amp;</span> Kinh nghiệm",
             "about.storyBody": "Xin chào! Mình là <strong>Phạm Ngọc Nhân</strong>. Mình theo đuổi Kỹ thuật Phần mềm với nguyên tắc rõ ràng: mỗi dòng code không chỉ chạy đúng cho máy tính, mà phải giải quyết trọn vẹn nhu cầu thực tế của người dùng bằng giao diện trực quan, mượt mà và có chiều sâu.",
 
-            "edu.headTitle": "Học vấn & Đào tạo",
+            "edu.headTitle": "Học vấn",
             "edu.headSub": "Nền tảng học thuật &amp; chứng chỉ quốc tế",
             "edu.1.badge": "Hiện tại",
             "edu.1.date": "10/08/2026 – Hiện tại",
@@ -75,7 +75,7 @@
             "exp.3.sub": "CLB Tổ chức Sự kiện · Log · Pro · Exter · PR",
             "exp.3.desc": "Tham gia câu lạc bộ chạy các sự kiện lớn tại VGU, phối hợp qua các ban chuyên môn như Logistics, Program, External Relation và Public Relation.",
             "exp.3.chip3": "Tài trợ & Booking MC",
-            "exp.3.cta": "Xem PRESTO Spotlight ↓",
+            "exp.3.cta": "Xem hành trình PRESTO ↗",
 
             "presto.title": "PRESTO — Câu lạc bộ Tổ chức Sự kiện tại VGU",
             "presto.sub": "PRESTO là câu lạc bộ chuyên lên kế hoạch và trực tiếp chạy các sự kiện lớn cho sinh viên Đại học Việt Đức (VGU) như VGU Running Day 2024 hay đêm gala ÉCLAT, vận hành nhịp nhàng qua 4 ban chuyên môn: Program (Pro), Logistics (Log), External Relation (Exter) và Public Relation (PR).",
@@ -109,8 +109,8 @@
             "portal.sublead": "Chọn một chữ cái tâm điểm rồi cuộn xuống để bước vào không gian trưng bày dự án",
 
             // Section 3: Selected Works (Daylight)
-            "sec1.title": "Dự án tiêu biểu (Case Studies)",
-            "sec1.lead": "Ba sản phẩm được thiết kế, viết mã từ đầu và triển khai trực tiếp trên GitHub Pages.",
+            "sec1.title": "Portfolio",
+            "sec1.lead": "Các dự án web triển khai thực tế và chứng chỉ đã đạt được.",
             "p1.title": "ÉTHÉRÉ Atelier — 3D Digital Museum",
             "p1.b1": "<strong>Bài toán:</strong> Tái hiện trải nghiệm tham quan bảo tàng nghệ thuật xúc giác (từ phù điêu đá Assyria, sơn dầu Van Gogh đến thảm dệt) trực tiếp trên trình duyệt với ánh sáng chân thực.",
             "p1.b2": "<strong>Giải pháp:</strong> Xây dựng engine triển lãm 3D bằng <strong>Three.js (26-Ribbon Unwoven Loom)</strong>, hiệu ứng chiếu sáng xiên <strong>3D Raking Light</strong>, kết hợp GSAP ScrollTrigger/Flip &amp; Lenis.",
@@ -127,21 +127,29 @@
             "proj.github": "Mã nguồn GitHub →",
 
             // Section 4: Credentials & 3D Glass Folders
-            "sec5.title": "Hồ sơ CV, Chứng chỉ <span class=\"amp\">&amp;</span> Bài viết kỹ thuật",
-            "res.sub": "Mở trực tiếp từng thư mục hồ sơ bên dưới để xem bản CV chuẩn in A4, chứng chỉ IELTS Academic 5.5 (CEFR B2) và 3 ghi chép kỹ thuật chuyên sâu.",
+            "sec5.title": "Hồ sơ CV <span class=\"amp\">&amp;</span> Chứng chỉ",
+            "res.sub": "Mở trực tiếp từng thư mục hồ sơ bên dưới để xem bản CV chuẩn in A4 và chứng chỉ IELTS Academic 5.5 (CEFR B2).",
             "res.cvBtn": "Xem CV chuẩn A4 / PDF ↗",
 
-            "gf1.title": "CV & Hồ sơ Học thuật",
-            "gf1.sub": "Nhấn để bung 3 tài liệu",
+            "gf1.title": "Projects",
+            "gf1.sub": "3 dự án web live trên GitHub Pages",
             "gf1.s1": "Bản CV đầy đủ (VI / EN) ↗",
             "gf1.s2": "Kỹ thuật Phần mềm · LHU ↓",
             "gf1.s3": "Khoa học máy tính (CSE) · VGU ↓",
 
-            "gf2.title": "Chứng chỉ & Ngoại ngữ",
-            "gf2.sub": "IELTS 5.5, Cisco & CSDL",
-            "gf2.s1": "Xem ảnh IELTS Academic 5.5 ↗",
-            "gf2.s2": "Cisco Networking Academy ↓",
-            "gf2.s3": "SQL Server T-SQL & DSA ↓",
+            "gf2.title": "Certificates",
+            "gf2.sub": "IELTS 5.5, LHU × ASU & OpenLearn",
+            "gf2.s1": "IELTS Academic 5.5 (Listening 6.5) ↗",
+            "gf2.s2": "Principles of Programming Languages ↗",
+            "gf2.s3": "Machine Translation (The Open University) ↗",
+
+            "cert.viewBtn": "Xem chứng chỉ ↗",
+            "cert.2.title": "Principles of Programming Languages",
+            "cert.2.desc": "Chứng chỉ hoàn thành khóa học trực tuyến 12 giờ do Đại học Lạc Hồng cấp với nội dung phát triển bởi Arizona State University (ASU).",
+            "cert.2.modalTitle": "Principles of Programming Languages — LHU × Arizona State University",
+            "cert.3.title": "Machine Translation in Language Learning & Teaching",
+            "cert.3.desc": "Hoàn thành khóa học 12 giờ cùng đầy đủ bài kiểm tra bắt buộc (Course Code: MCHTRAN_1) về ứng dụng công cụ dịch máy (OMT) và AI trong ngôn ngữ.",
+            "cert.3.modalTitle": "Machine Translation in Language Learning & Teaching — OpenLearn (The Open University)",
 
             "gf3.title": "Ghi chép Kỹ thuật (Tech Notes)",
             "gf3.sub": "Nhấn để đọc chi tiết từng bài",
@@ -183,7 +191,12 @@
             "hob.cap8": "Đánh bài giải trí",
 
             // Section 6: Contact & Guestbook
-            "sec6.title": "Liên hệ <span class=\"amp\">&amp;</span> Hợp tác",
+            "sec6.title": "Liên hệ",
+            "ct.formTitle": "Gửi tin nhắn",
+            "ct.formSub": "Có dự án, cơ hội thực tập hoặc điều gì muốn trao đổi? Gửi tin nhắn trực tiếp cho mình nhé!",
+            "ct.findMeTitle": "Find Me",
+            "ct.findMeSub": "Kết nối nhanh với mình qua GitHub hoặc Facebook",
+            "ct.fbSub": "Phạm Ngọc Nhân · @rito.ki.9256028",
             "ct.infoTitle": "Thông tin kết nối trực tiếp",
             "ct.infoSub": "Nhà tuyển dụng, giảng viên hoặc bạn bè có thể kết nối trực tiếp với mình qua thông tin bên dưới hoặc để lại đôi dòng lưu bút.",
             "ct.labelName": "Họ và tên",
@@ -280,7 +293,7 @@
             "sec2.title": "About Me, Education <span class=\"amp\">&amp;</span> Experience",
             "about.storyBody": "Hi! I'm <strong>Phạm Ngọc Nhân</strong>. I pursue Software Engineering with a clear principle: every line of code should not only run cleanly for the machine, but solve real user needs through an intuitive, fluid, and tactile interface.",
 
-            "edu.headTitle": "Education & Training",
+            "edu.headTitle": "Education",
             "edu.headSub": "Academic foundation &amp; international certifications",
             "edu.1.badge": "Current",
             "edu.1.date": "Aug 10, 2026 – Present",
@@ -323,7 +336,7 @@
             "exp.3.sub": "Event Organizing Club · Log · Pro · Exter · PR",
             "exp.3.desc": "Active member of VGU's student event-organizing club, collaborating across specialized departments including Logistics, Program, External Relation, and Public Relation.",
             "exp.3.chip3": "Sponsorship & MCs",
-            "exp.3.cta": "View PRESTO Spotlight ↓",
+            "exp.3.cta": "Read PRESTO Story ↗",
 
             "presto.title": "PRESTO — Student Event-Organizing Club at VGU",
             "presto.sub": "PRESTO is a student club that plans and runs major campus events at Vietnamese-German University (VGU) — such as VGU Running Day 2024 and the ÉCLAT gala — structured around 4 core departments: Program (Pro), Logistics (Log), External Relation (Exter), and Public Relation (PR).",
@@ -357,8 +370,8 @@
             "portal.sublead": "Pick a focal letter, then scroll down to step through into the exhibition studio",
 
             // Section 3: Selected Works (Daylight)
-            "sec1.title": "Selected Works (Case Studies)",
-            "sec1.lead": "Three applications designed, coded from scratch, and deployed live on GitHub Pages.",
+            "sec1.title": "Portfolio",
+            "sec1.lead": "Live deployed web applications and verified academic certificates.",
             "p1.title": "ÉTHÉRÉ Atelier — 3D Digital Museum",
             "p1.b1": "<strong>Challenge:</strong> Recreate a tactile art museum experience (from Assyrian stone reliefs and Van Gogh impasto oils to woven tapestries) directly in the browser with realistic lighting.",
             "p1.b2": "<strong>Solution:</strong> Engineered a 3D exhibition engine using <strong>Three.js (26-Ribbon Unwoven Loom)</strong> and <strong>3D Raking Light</strong>, paired with GSAP ScrollTrigger/Flip &amp; Lenis.",
@@ -375,21 +388,29 @@
             "proj.github": "GitHub Source →",
 
             // Section 4: Credentials & 3D Glass Folders
-            "sec5.title": "CV Dossier, Certifications <span class=\"amp\">&amp;</span> Tech Notes",
-            "res.sub": "Open any interactive folder below to inspect my printable A4 CV, IELTS Academic 5.5 (CEFR B2) certificate, and 3 engineering write-ups.",
+            "sec5.title": "CV Dossier <span class=\"amp\">&amp;</span> Certifications",
+            "res.sub": "Open any interactive folder below to inspect my printable A4 CV and IELTS Academic 5.5 (CEFR B2) certificate.",
             "res.cvBtn": "Open Printable A4 CV ↗",
 
-            "gf1.title": "CV & Academic Dossier",
-            "gf1.sub": "Click to fan out 3 documents",
+            "gf1.title": "Projects",
+            "gf1.sub": "3 live web applications on GitHub Pages",
             "gf1.s1": "Full Printable CV (VI / EN) ↗",
             "gf1.s2": "Software Engineering · LHU ↓",
             "gf1.s3": "Computer Science (CSE) · VGU ↓",
 
-            "gf2.title": "Certifications & English",
-            "gf2.sub": "IELTS 5.5, Cisco & Databases",
-            "gf2.s1": "Inspect IELTS Academic 5.5 ↗",
-            "gf2.s2": "Cisco Networking Academy ↓",
-            "gf2.s3": "SQL Server T-SQL & DSA ↓",
+            "gf2.title": "Certificates",
+            "gf2.sub": "IELTS 5.5, LHU × ASU & OpenLearn",
+            "gf2.s1": "IELTS Academic 5.5 (Listening 6.5) ↗",
+            "gf2.s2": "Principles of Programming Languages ↗",
+            "gf2.s3": "Machine Translation (The Open University) ↗",
+
+            "cert.viewBtn": "Inspect Certificate ↗",
+            "cert.2.title": "Principles of Programming Languages",
+            "cert.2.desc": "12-hour online certificate offered by Lac Hong University with curriculum developed by Arizona State University (ASU).",
+            "cert.2.modalTitle": "Principles of Programming Languages — LHU × Arizona State University",
+            "cert.3.title": "Machine Translation in Language Learning & Teaching",
+            "cert.3.desc": "Completed 12-hour OpenLearn course including all mandatory tests (Code: MCHTRAN_1) on online machine translation tools (OMT) & AI.",
+            "cert.3.modalTitle": "Machine Translation in Language Learning & Teaching — OpenLearn (The Open University)",
 
             "gf3.title": "Engineering Write-ups (Tech Notes)",
             "gf3.sub": "Click to read each technical note",
@@ -431,7 +452,12 @@
             "hob.cap8": "Casual Card Games",
 
             // Section 6: Contact & Guestbook
-            "sec6.title": "Contact <span class=\"amp\">&amp;</span> Collaboration",
+            "sec6.title": "Contact Me",
+            "ct.formTitle": "Send a Message",
+            "ct.formSub": "Have a project, internship opportunity, or something to discuss? Drop me a message directly!",
+            "ct.findMeTitle": "Find Me",
+            "ct.findMeSub": "Connect directly with me on GitHub or Facebook",
+            "ct.fbSub": "Phạm Ngọc Nhân · @rito.ki.9256028",
             "ct.infoTitle": "Direct Contact Details",
             "ct.infoSub": "Recruiters, lecturers, or peers can reach out directly via the channels below or leave a note on the guestbook wall.",
             "ct.labelName": "Full Name",

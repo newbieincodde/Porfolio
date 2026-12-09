@@ -771,22 +771,43 @@
             }))
             .filter((item) => item.el);
 
-        /* --- Horizontal Works Helpers --- */
+        /* --- Portfolio Mode Tabs (Projects | Certificates) & Horizontal Works Helpers --- */
+        const portfolioTabs = Array.from(document.querySelectorAll("[data-portfolio-tab]"));
+        const certsPanel = document.getElementById("certificates-panel");
+        const certsTrack = document.getElementById("certificates-track");
+        let activePortfolioMode = "projects";
+
         function isDesktopHorizontalWorks() {
             return window.innerWidth > 1080 && !isReducedMotion();
         }
 
-        function setActiveWorkTab(activeIdx) {
-            workTabs.forEach((tab, idx) => {
-                const active = idx === activeIdx;
+        function setPortfolioTab(mode, shouldScrollTop = false) {
+            activePortfolioMode = mode === "certificates" ? "certificates" : "projects";
+            const isCert = activePortfolioMode === "certificates";
+
+            portfolioTabs.forEach((tab) => {
+                const active = tab.dataset.portfolioTab === activePortfolioMode;
                 tab.classList.toggle("is-active", active);
                 tab.setAttribute("aria-selected", active ? "true" : "false");
             });
+
+            if (worksViewport) worksViewport.hidden = isCert;
+            if (certsPanel) certsPanel.hidden = !isCert;
+
+            if (shouldScrollTop && worksOuter) {
+                const targetTop = worksOuter.getBoundingClientRect().top + window.scrollY;
+                if (Math.abs(window.scrollY - targetTop) > 24) {
+                    smoothScrollToY(targetTop);
+                }
+            }
+            requestScrollTick();
         }
 
         function scrollToProjectIndex(idx) {
+            if (activePortfolioMode !== "projects") {
+                setPortfolioTab("projects", false);
+            }
             const clampedIdx = clamp(idx, 0, Math.max(0, workPanels.length - 1));
-            setActiveWorkTab(clampedIdx);
 
             if (isDesktopHorizontalWorks() && worksOuter && workPanels.length > 1) {
                 const outerTop = worksOuter.getBoundingClientRect().top + window.scrollY;
@@ -798,10 +819,9 @@
             }
         }
 
-        workTabs.forEach((tab) => {
+        portfolioTabs.forEach((tab) => {
             tab.addEventListener("click", () => {
-                const idx = Number(tab.dataset.workTab || 0);
-                scrollToProjectIndex(idx);
+                setPortfolioTab(tab.dataset.portfolioTab || "projects", true);
             });
         });
 
@@ -1008,27 +1028,29 @@
                 }
             }
 
-            // C. Horizontal Selected Works Stage
-            if (worksOuter && worksTrack && worksViewport) {
-                if (isDesktopHorizontalWorks()) {
+            // C. Horizontal Portfolio Stage (both Projects & Certificates scroll horizontally!)
+            if (worksOuter) {
+                const isCert = activePortfolioMode === "certificates";
+                const activeViewport = isCert ? certsPanel : worksViewport;
+                const activeTrack = isCert ? certsTrack : worksTrack;
+                const cssVar = isCert ? "--certs-x" : "--works-x";
+
+                if (activeViewport && activeTrack && isDesktopHorizontalWorks()) {
                     const wRect = worksOuter.getBoundingClientRect();
                     const scrollable = Math.max(1, worksOuter.offsetHeight - vh);
                     const wProgress = clamp(-wRect.top / scrollable, 0, 1);
 
-                    const styles = window.getComputedStyle(worksViewport);
+                    const styles = window.getComputedStyle(activeViewport);
                     const padX =
                         (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
-                    const innerWidth = worksViewport.clientWidth - padX;
-                    const maxShift = Math.max(0, worksTrack.scrollWidth - innerWidth);
+                    const innerWidth = activeViewport.clientWidth - padX;
+                    const maxShift = Math.max(0, activeTrack.scrollWidth - innerWidth);
                     const shiftX = -wProgress * maxShift;
 
-                    worksTrack.style.setProperty("--works-x", `${shiftX.toFixed(1)}px`);
-                    if (workPanels.length > 1) {
-                        const activeIdx = Math.round(wProgress * (workPanels.length - 1));
-                        setActiveWorkTab(activeIdx);
-                    }
+                    activeTrack.style.setProperty(cssVar, `${shiftX.toFixed(1)}px`);
                 } else {
-                    worksTrack.style.setProperty("--works-x", "0px");
+                    if (worksTrack) worksTrack.style.setProperty("--works-x", "0px");
+                    if (certsTrack) certsTrack.style.setProperty("--certs-x", "0px");
                 }
             }
 
@@ -1143,16 +1165,17 @@
                 folder.style.setProperty("--gf-ry", "0deg");
             });
 
-            if (frontBtn) {
-                frontBtn.addEventListener("click", (e) => {
-                    e.stopPropagation();
-                    const isOpen = folder.getAttribute("data-open") === "true";
-                    folders.forEach((other) => {
-                        if (other !== folder) setFolderOpen(other, false);
-                    });
-                    setFolderOpen(folder, !isOpen);
+            folder.addEventListener("click", (e) => {
+                if (e.target.closest(".gf-sheet") && folder.getAttribute("data-open") === "true") {
+                    return;
+                }
+                e.stopPropagation();
+                const isOpen = folder.getAttribute("data-open") === "true";
+                folders.forEach((other) => {
+                    if (other !== folder) setFolderOpen(other, false);
                 });
-            }
+                setFolderOpen(folder, !isOpen);
+            });
         });
 
         document.addEventListener("click", (e) => {
@@ -1190,7 +1213,7 @@
         const modalImg = document.getElementById("media-modal-img");
         const modalTitle = document.getElementById("media-modal-title");
         const closeBtn = document.getElementById("close-media-btn");
-        if (!modal || !modalImg || !modalTitle) return;
+        if (!modal || !modalImg) return;
 
         function openModal(src, title) {
             const fallbackTitle =
@@ -1199,7 +1222,7 @@
                     : "Xem chứng chỉ";
             modalImg.src = src;
             modalImg.alt = title || fallbackTitle;
-            modalTitle.textContent = title || fallbackTitle;
+            if (modalTitle) modalTitle.textContent = title || fallbackTitle;
             modal.classList.add("open");
             modal.setAttribute("aria-hidden", "false");
             setModalScrollLock(true);
@@ -1226,7 +1249,7 @@
 
         if (closeBtn) closeBtn.addEventListener("click", closeModal);
         modal.addEventListener("click", (e) => {
-            if (e.target === modal) closeModal();
+            if (e.target === modal || e.target.classList.contains("cert-modal-pure-dialog")) closeModal();
         });
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && modal.classList.contains("open")) closeModal();
